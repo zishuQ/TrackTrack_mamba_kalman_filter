@@ -760,6 +760,7 @@ def resolve_stage_chunk_samples(args, batch_size: int) -> int | None:
 def train(group: str, args) -> None:
     architecture_variant, appearance_proj_dim = resolve_model_options(args)
     motion_harm_weight = float(getattr(args, "motion_harm_weight", 1.0))
+    motion_loss_weight = float(getattr(args, "motion_loss_weight", 1.0))
     run_started = time.time()
     dataset = args.dataset
     data_root = Path(args.data_root)
@@ -1001,6 +1002,7 @@ def train(group: str, args) -> None:
         "architecture_variant": architecture_variant,
         "rank_weight": args.rank_weight,
         "motion_harm_weight": motion_harm_weight,
+        "motion_loss_weight": motion_loss_weight,
         "speed_weight": args.speed_weight,
         "size_weight": args.size_weight,
         "gap3_weight": args.gap3_weight,
@@ -1016,6 +1018,7 @@ def train(group: str, args) -> None:
         previous_config = dict(payload.get("training_config") or {})
         previous_config.setdefault("column_hinge", False)
         previous_config.setdefault("motion_harm_weight", 1.0)
+        previous_config.setdefault("motion_loss_weight", 1.0)
         previous_config.setdefault("appearance_proj_dim", 64)
         previous_config.setdefault("architecture_variant", "legacy")
         previous_sampling = previous_config.get(
@@ -1192,7 +1195,7 @@ def train(group: str, args) -> None:
                                     accumulator.add("column_active", column_components["active"])
                                     appearance_loss = appearance_loss + args.column_weight * column
                                     extra["column_loss"] = column.detach()
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 first_batch = totals["batches"] == 0
                                 if (first_batch and grad_norm_every > 0
                                         and (epoch == 1 or epoch % grad_norm_every == 0)):
@@ -1229,7 +1232,7 @@ def train(group: str, args) -> None:
                                     tau=args.rank_tau,
                                     rank_weight=args.rank_weight,
                                 )
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_center_l1"] = speed_components["speed_center_l1"]
                                 extra["speed_size_l1"] = speed_components["speed_size_l1"]
                                 extra["rank_mean"] = appearance_components["rank_mean"]
@@ -1241,7 +1244,7 @@ def train(group: str, args) -> None:
                                 )
                                 motion_loss = box_loss + speed_loss
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_l1"] = speed_components["speed_l1"]
                             elif group == "motion_diou_speed4":
                                 box_loss, motion_components = motion_box_diou_loss(outputs, batch)
@@ -1253,7 +1256,7 @@ def train(group: str, args) -> None:
                                 )
                                 motion_loss = box_loss + speed_loss
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_center_l1"] = speed_components["speed_center_l1"]
                                 extra["speed_size_l1"] = speed_components["speed_size_l1"]
                             elif group in ("motion_diou", "motion_diou_appearance_score", "motion_gap3"):
@@ -1266,7 +1269,7 @@ def train(group: str, args) -> None:
                                     motion_loss = motion_loss + args.gap3_weight * extra_loss
                                     extra["gap3_loss"] = extra_loss.detach()
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                             else:
                                 loss, components = gate_loss(outputs, batch)
                                 motion_loss = loss
@@ -1502,6 +1505,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--motion-harm-weight", type=float, default=1.0,
                         help="Positive loss weight for GT-harmful motion events in B/D training. "
                              "Below 1.0 downweights them, above 1.0 upweights them.")
+    parser.add_argument("--motion-loss-weight", type=float, default=1.0,
+                        help="Weight on the motion DIoU loss; total = weight * motion + appearance. "
+                             "1.0 reproduces the original unweighted sum.")
     parser.add_argument("--dropout", type=float, default=None,
                         help="Dropout inside the query HCE stack (query_film_bilinear); "
                              "default 0.0 from scratch, or the init checkpoint's value.")
