@@ -104,6 +104,23 @@ Use `experiments.json` (`official_best`) for the current MOT official baselines.
 
 Training proposals carry `motion_harm_weight`, `dropout`, `sequence_sampling` and `warmup_steps` from their base experiment. Keep the recorded MOT17 initializer when varying fine-tuning settings.
 
+Plan generation contract (apply when writing or executing any tuning plan):
+
+1. Enumerate the scored configurations first: every Finished submission's
+   experiment `config.json` (see `submissions.json` for the records).
+2. Every candidate = a named base recipe (usually the dataset's current best)
+   + the exact list of changed parameters. It must differ from **every**
+   scored configuration in at least one optimisation key. A fallback round is
+   a new modification on the baseline, never a rerun of the baseline itself.
+3. Before training a candidate, check its effective config with
+   `.venv/bin/python .claude/skills/shutrack-pipeline/scripts/check_candidate_config.py --experiment <exp>`
+   (or `--config <config.json>`). Exit code 3 = duplicate: rewrite the
+   candidate and do not train or submit it.
+4. Record the check result in the experiment's `state.json`; a plan may only
+   contain candidates that pass this check.
+5. Loader-only differences (loading_mode / stage_* / data-root path spelling)
+   do not make a candidate new — the optimisation protocol must differ.
+
 Tuner policy highlights (full text in `mot_tuner.py`):
 
 - One submission per dataset per quota day; the quota day is Codabench's UTC
