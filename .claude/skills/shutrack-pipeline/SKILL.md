@@ -45,9 +45,9 @@ project skill `.claude/skills/codabench`.
 6. **Submit** — read `.claude/skills/codabench/SKILL.md` first; never submit
    without an explicit user instruction.
 7. **Record the score** — every official test submission, once scored, must be
-   appended to `submissions.json` + `submissions.md` in this skill (ID,
-   account, dataset, experiment, all metrics). This is the project's most
-   important data; never leave a scored submission unrecorded.
+   processed with `scripts/finalize_scored_submission.py` (see the maintenance
+   contract below): it rebuilds the ledger, refreshes keep/Excel/Git on a new
+   best. Never leave a scored submission unrecorded.
 
 ## MOT17/MOT20 ledger and autonomous tuner (MOT only)
 
@@ -68,16 +68,26 @@ project skill `.claude/skills/codabench`.
 
 Submission-ledger maintenance contract (apply to every scored submission):
 
-1. Make sure the submission record (`*_submission.json`) exists in its
-   experiment directory, then run
-   `.venv/bin/python .claude/skills/shutrack-pipeline/scripts/build_submission_ledger.py`
-   to regenerate `submissions.json` / `submissions.md`. The ledger is the source
-   of truth; never hand-edit scores into it.
-2. If the new official HOTA beats the dataset's recorded best, update that
-   dataset card's best row and its "last verified" date. Never leave two
-   conflicting claims of "current best" across card, ledger and MANIFEST.
-3. `outputs/agentguard/keep/` is an archival snapshot: replace it only on an
-   explicit user request, never automatically.
+1. Run the single entry point
+   `.venv/bin/python .claude/skills/shutrack-pipeline/scripts/finalize_scored_submission.py --record <exp>/submissions/<DATASET>_submission.json`
+   (`--dry-run` previews, `--no-push` skips the push). It:
+   a. rebuilds `submissions.json` / `submissions.md` from the local records —
+      never hand-edit scores into the ledger;
+   b. when the record is the dataset's new official best, refreshes
+      `outputs/agentguard/keep/<DATASET>_<HOTA>_<ID>/` (weights, config,
+      metrics, training log, submission zip + record, MANIFEST, report),
+      removes that dataset's previous best directory and rewrites
+      `keep/README.md` — other datasets are untouched;
+   c. rebuilds `outputs/agentguard/experiments/SHUTrack_提交结果.xlsx` and copies
+      it to `/mnt/c/Users/shang/storage/cloud-sync/实验2/` when that folder exists;
+   d. commits keep + ledger + the three dataset cards and pushes to origin
+      (weights and zips go through Git LFS).
+2. Still update the dataset card by hand when the script reports a new best:
+   set the best row and the "last verified" date. Never leave two conflicting
+   claims of "current best" across card, ledger, MANIFEST and keep/README.
+3. keep is maintained automatically on a new official best. A new best is not
+   finished until its keep directory, the pushed backup commit and the Excel
+   refresh all exist.
 
 ```bash
 .venv/bin/python .claude/skills/shutrack-pipeline/mot_pipeline.py status
