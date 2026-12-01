@@ -13,7 +13,7 @@ Candidate training roots (all protocol schema 3 / full_write / rank + column):
 
 | Root | Content | Use |
 |---|---|---|
-| `outputs/agentguard/experiments/shutrack_architecture_night_20261120/ablation/SportsMOT/data` | 90 dirs = official train45 + val45 (593,762 samples) | original E/harm family; select with `--split train` (45) or `--split trainval` (90) |
+| `outputs/shutrack/train_data/SportsMOT/trainval` | 90 dirs = official train45 + val45 (593,762 samples) | original E/harm family; select with `--split train` (45) or `--split trainval` (90) |
 | `outputs/agentguard/experiments/sportsmot_mechanisms_20261124/data` | train45, 305,631 samples, state-rich | mechanisms train45 runs |
 | `outputs/agentguard/experiments/sportsmot_mechanisms_formal_20261124/data` | trainval90, 593,762 samples, state-rich | formal trainval / c trainval90 |
 
@@ -52,7 +52,7 @@ Example (trainval90, harm=4):
 ```bash
 .venv/bin/python -u tools/train_supervision_groups.py \
   --group appearance_row_column --dataset SportsMOT --split trainval --from-scratch \
-  --data-root outputs/agentguard/experiments/shutrack_architecture_night_20261120/ablation/SportsMOT/data \
+  --data-root outputs/shutrack/train_data/SportsMOT/trainval \
   --groups-root <exp>/groups --shards 1 --max-epochs 100 --snapshot-every 5 \
   --batch-size 1024 --lr 1e-4 --weight-decay 1e-4 --seed 42 \
   --rank-weight 18 --rank-alpha 0.95 --rank-tau 0.1 --column-weight 50 \

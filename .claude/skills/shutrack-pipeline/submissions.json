@@ -1,7 +1,7 @@
 {
   "note": "Every Codabench submission under jojo0/shangqingnie for the four tracking competitions (full history). Append new rows after each submission resolves; scores are official test scores.",
-  "updated_at": "2026-12-01 09:53",
-  "count": 56,
+  "updated_at": "2026-12-01 11:39",
+  "count": 57,
   "submissions": [
     {
       "id": 1062928,
@@ -1684,6 +1684,29 @@
       },
       "record_file": "outputs/agentguard/experiments/mot17_warmup104_20261201/submissions/MOT17_submission.json",
       "created_local": "2026-12-01 09:38"
+    },
+    {
+      "id": 1076994,
+      "dataset": "SportsMOT",
+      "phase": 21402,
+      "competition": 13077,
+      "task": 26486,
+      "account": "shangqingnie",
+      "status": "Finished",
+      "created_when": "2026-12-01T03:14:49.756167Z",
+      "experiment": "SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink)",
+      "filename": null,
+      "scores": {
+        "HOTA": "76.0310000000",
+        "AssA": "65.4170000000",
+        "DetA": "88.4500000000",
+        "MOTA": "96.6350000000",
+        "IDF1": "77.0370000000",
+        "IDSW": "1855.0000000000",
+        "Frag": "2505.0000000000"
+      },
+      "record_file": "outputs/agentguard/experiments/sportsmot_mlw05_20261201/submissions/SportsMOT_submission.json",
+      "created_local": "2026-12-01 11:14"
     }
   ]
 }

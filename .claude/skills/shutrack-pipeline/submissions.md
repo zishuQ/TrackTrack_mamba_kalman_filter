@@ -11,6 +11,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 - #1076806 SportsMOT jojo0 — SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink)（HOTA 76.039，Finished）
 - #1076907 MOT20 shangqingnie — MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201)（HOTA 66.750，Finished）
 - #1076908 MOT17 shangqingnie — MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664)（HOTA 68.322，Finished）
+- #1076994 SportsMOT shangqingnie — SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink)（HOTA 76.031，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -39,6 +40,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1074801 | 2026-11-30 08:11 | jojo0 | SportsMOT harm=4 trainval90 e100 column=65 (post+AFLink) | Finished | 76.136 | 65.631 | 88.404 | 77.109 | 96.602 | 1837 |
 | 1074918 | 2026-11-30 10:10 | shangqingnie | SportsMOT harm=4 trainval90 e100 column=50 rank_tau=0.08 (post+AFLink) | Finished | 75.805 | 65.126 | 88.315 | 76.777 | 96.518 | 1876 |
 | 1076806 | 2026-12-01 08:33 | jojo0 | SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink) | Finished | 76.039 | 65.573 | 88.258 | 77.109 | 96.490 | 1891 |
+| 1076994 | 2026-12-01 11:14 | shangqingnie | SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink) | Finished | 76.031 | 65.417 | 88.450 | 77.037 | 96.635 | 1855 |
 
 ## MOT20（phase 16383，competition 10050）
 
