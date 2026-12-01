@@ -109,6 +109,12 @@ Tuner policy highlights (full text in `mot_tuner.py`):
 - One submission per dataset per quota day; the quota day is Codabench's UTC
   day (00:00–24:00 UTC = 08:00–08:00 CST) and is recomputed from
   `submitted_at` at every invocation.
+- **Never spend a submission on a configuration that already has an official
+  score** (identical data root, code semantics and hyperparameters). If a
+  plan's fallback branch equals an already-scored baseline, skip that branch
+  (or replace it with a genuinely new probe) — do not retrain and resubmit it.
+  A quota slot is for new information; local train/test is enough to check
+  reproducibility.
 - Numeric axis improves → keep direction; degrades → probe opposite; neutral →
   next step; the best official HOTA is always the base of the next candidate.
 - Pending submissions are polled, never resubmitted.
