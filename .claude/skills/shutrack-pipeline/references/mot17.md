@@ -1,11 +1,11 @@
 # MOT17 dataset card
 
-> Last verified: 2026-11-27. Scores/bests are authoritative in
+> Last verified: 2026-11-30. Scores/bests are authoritative in
 > `submissions.json`; this page is the recipe snapshot.
 
 ## Data and sequences
 
-- Training replay: `outputs/agentguard/experiments/shutrack_bd_mot_20261120/MOT17/data`
+- Training replay: `outputs/shutrack/train_data/MOT17/train`
   (7 train sequences, FRCNN variants).
 - Splits: train = 02/04/05/09/10/11/13-FRCNN (official MOT17 train, 102,569
   samples); test = 01/03/06/07/08/12/14-FRCNN (duplicated to DPM/SDP when
@@ -36,9 +36,12 @@ With harm=1.5 and everything else identical the official score is 68.028
 (#1069953, 2026-11-27) — nominally the best by +0.005 pp (a tie within
 noise; AssA −0.35 / IDF1 −0.48 against DetA +0.34 / MOTA +0.30 / IDSW −6).
 Doubling the fine-tune LR to 2e-5 (same initializer) scores **68.229**
-(#1070802, 2026-11-27), the current best (+0.201 pp over #1069953);
-initialising from the MOT20 harm=1 e100 (#1063086) with LR 1e-5 scores
-68.167 (#1070817).
+(#1070802, 2026-11-27); initialising from the MOT20 harm=1 e100 (#1063086)
+with LR 1e-5 scores 68.167 (#1070817).
+On 2026-11-29, harm=2 with LR 2e-5 (same #1068664 initialiser) scores
+68.254 (#1073467); harm=1.5 with LR 2.5e-5 scores 68.167 (#1073455).
+On 2026-11-30, harm=2 with LR 2.5e-5 (same initialiser) scores **68.322**
+(#1074800), the current best; harm=2.5 with LR 2e-5 scores 67.833 (#1074816).
 The historical MOT20 formal e100 → MOT17 harm=1 recipe scored 67.827 (#1063098).
 
 The c (NSA reliability) MOT17 run used the old-gate ablation MOT20 e100 as

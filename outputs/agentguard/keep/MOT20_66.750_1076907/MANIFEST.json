@@ -1,0 +1,60 @@
+{
+  "dataset": "MOT20",
+  "official_scores": {
+    "HOTA": 66.75,
+    "AssA": 69.464,
+    "DetA": 64.319,
+    "IDF1": 82.771,
+    "MOTA": 77.753,
+    "IDSW": 589,
+    "Frag": 754
+  },
+  "submission": {
+    "id": 1076907,
+    "status": "Finished",
+    "created_when": "2026-12-01T01:34:20.972896Z"
+  },
+  "weight": {
+    "file": "epoch_100.pt",
+    "epoch": 100,
+    "global_step": 27100,
+    "sha256": "179c93f1770585e19f34efc4d0e47d7d5f8b8d697077e3a2b3bd68660e7185f1",
+    "size_bytes": 14622783
+  },
+  "package": {
+    "file": "MOT20.zip",
+    "sha256": "47d96a1b3f9b9b432f9ae39495df44457dd966dfb0c6adabdcb9ea4a3c96dd82",
+    "size_bytes": 5409308
+  },
+  "recipe": {
+    "dataset": "MOT20",
+    "split": "train",
+    "sequences": 4,
+    "epochs": 100,
+    "total_steps": 27100,
+    "warmup_steps": 271,
+    "shards": 4,
+    "sequence_sampling": "sqrt-size",
+    "sequence_sampling_power": 0.5,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "dropout": 0.0,
+    "motion_harm_weight": 1.0,
+    "motion_loss_weight": 0.5,
+    "column_weight": 50.0,
+    "architecture_variant": "query_film_bilinear",
+    "appearance_proj_dim": 256
+  },
+  "init": null,
+  "init_mode": "scratch",
+  "source_paths": {
+    "weight": "outputs/agentguard/experiments/mot20_mlw05_20261201/groups/appearance_row_column/checkpoints/epoch_100.pt",
+    "group": "outputs/agentguard/experiments/mot20_mlw05_20261201/groups/appearance_row_column",
+    "submission": "outputs/agentguard/experiments/mot20_mlw05_20261201/submissions/MOT20_submission.json",
+    "zip": "outputs/agentguard/experiments/mot20_mlw05_20261201/submissions/MOT20.zip"
+  },
+  "note": "MOT20 current best: motion_loss_weight=0.5 (harm=1, column 50, sqrt-size, e100; 2026-12-01). Replaces keep/MOT20_66.637_1063086.",
+  "verified_copy": true
+}

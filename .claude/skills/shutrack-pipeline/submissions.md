@@ -1,17 +1,16 @@
-# Codabench 提交台账（官方 test，2026-11-21 至 2026-11-28）
+# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-01）
 
 每次提交出分后在此追加；`submissions.json` 为机器可读版本。
-范围：本项目 SHUTrack 期间（2026-11-21 至 2026-11-28）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
+范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-01）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-11-27）
+## 今日使用（UTC 2026-12-01）
 
-- #1070802 MOT17 jojo0 — MOT17 harm=1.5 lr=2e-5 (init r1-MOT20 harm2 d0)（HOTA 68.229，Finished）
-- #1070817 MOT17 shangqingnie — MOT17 harm=1.5 lr=1e-5 (init MOT20 harm1 e100 #1063086)（HOTA 68.167，Finished）
-- #1070911 SportsMOT jojo0 — SportsMOT harm=4 trainval90 e100 lr=7.5e-5 (post+AFLink)（HOTA 75.845，Finished）
-- #1071265 SportsMOT shangqingnie — SportsMOT harm=4 trainval90 e100 dropout=0.075 (post+AFLink)（HOTA 75.987，Finished）
-- #1071481 MOT20 jojo0 — MOT20 harm=0.75 sqrt-size e100 (staged)（HOTA 66.588，Finished）
-- #1071744 MOT20 shangqingnie — MOT20 column=75 sqrt-size e100 (staged)（HOTA 66.598，Finished）
+- #1076797 MOT20 jojo0 — MOT20 R1 motion_loss_weight=2.0 sqrt-size e100 (20261201)（HOTA 64.743，Finished）
+- #1076805 MOT17 jojo0 — MOT17 R1 warmup=208 lr=2.5e-5 harm=2 (init #1068664)（HOTA 68.045，Finished）
+- #1076806 SportsMOT jojo0 — SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink)（HOTA 76.039，Finished）
+- #1076907 MOT20 shangqingnie — MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201)（HOTA 66.750，Finished）
+- #1076908 MOT17 shangqingnie — MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664)（HOTA 68.322，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -33,10 +32,17 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1069954 | 2026-11-27 00:55 | shangqingnie | SportsMOT harm=3 trainval90 e100 (post+AFLink) | Finished | 75.984 | 65.263 | 88.548 | 76.750 | 96.650 | 1838 |
 | 1070911 | 2026-11-27 14:19 | jojo0 | SportsMOT harm=4 trainval90 e100 lr=7.5e-5 (post+AFLink) | Finished | 75.845 | 65.166 | 88.359 | 76.805 | 96.593 | 1865 |
 | 1071265 | 2026-11-27 17:54 | shangqingnie | SportsMOT harm=4 trainval90 e100 dropout=0.075 (post+AFLink) | Finished | 75.987 | 65.362 | 88.420 | 76.924 | 96.579 | 1850 |
+| 1072558 | 2026-11-28 18:40 | jojo0 | SportsMOT harm=5 trainval90 e100 lr=1e-4 (post+AFLink) | Finished | 75.748 | 65.148 | 88.158 | 76.858 | 96.510 | 1862 |
+| 1072655 | 2026-11-28 20:33 | shangqingnie | SportsMOT harm=4 trainval90 e100 lr=1.25e-4 (post+AFLink) | Finished | 75.909 | 65.299 | 88.327 | 76.956 | 96.558 | 1878 |
+| 1073371 | 2026-11-29 10:26 | jojo0 | SportsMOT harm=4 trainval90 e100 dropout=0.025 (post+AFLink) | Finished | 75.926 | 65.281 | 88.391 | 76.910 | 96.590 | 1886 |
+| 1073565 | 2026-11-29 14:10 | shangqingnie | SportsMOT harm=4 trainval90 e100 rank=12 dropout=0.05 (post+AFLink) | Finished | 76.016 | 65.487 | 88.321 | 77.024 | 96.510 | 1844 |
+| 1074801 | 2026-11-30 08:11 | jojo0 | SportsMOT harm=4 trainval90 e100 column=65 (post+AFLink) | Finished | 76.136 | 65.631 | 88.404 | 77.109 | 96.602 | 1837 |
+| 1074918 | 2026-11-30 10:10 | shangqingnie | SportsMOT harm=4 trainval90 e100 column=50 rank_tau=0.08 (post+AFLink) | Finished | 75.805 | 65.126 | 88.315 | 76.777 | 96.518 | 1876 |
+| 1076806 | 2026-12-01 08:33 | jojo0 | SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink) | Finished | 76.039 | 65.573 | 88.258 | 77.109 | 96.490 | 1891 |
 
 ## MOT20（phase 16383，competition 10050）
 
-台账内最佳：**66.637** — MOT20 formal_e100 (sqrt-size)（#1063086，2026-11-21 21:39）
+台账内最佳：**66.750** — MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201)（#1076907，2026-12-01 09:34）
 
 | 提交 ID | 时间（本地） | 账号 | 实验 | 状态 | HOTA | AssA | DetA | IDF1 | MOTA | IDSW |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
@@ -50,10 +56,18 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1070250 | 2026-11-27 05:50 | shangqingnie | MOT20 harm=1.5 sqrt-size e100 | Finished | 65.949 | 68.376 | 63.790 | 81.753 | 77.059 | 728 |
 | 1071481 | 2026-11-27 22:01 | jojo0 | MOT20 harm=0.75 sqrt-size e100 (staged) | Finished | 66.588 | 69.051 | 64.394 | 82.353 | 77.841 | 633 |
 | 1071744 | 2026-11-28 02:20 | shangqingnie | MOT20 column=75 sqrt-size e100 (staged) | Finished | 66.598 | 69.267 | 64.209 | 82.538 | 77.663 | 639 |
+| 1072345 | 2026-11-28 15:16 | jojo0 | MOT20 lr=7.5e-5 harm=1 col=50 sqrt e100 (e5e142f) | Finished | 66.510 | 68.854 | 64.422 | 82.425 | 77.926 | 653 |
+| 1072435 | 2026-11-28 16:59 | shangqingnie | MOT20 column=35 harm=1 sqrt e100 (e5e142f) | Finished | 66.499 | 68.938 | 64.319 | 82.369 | 77.826 | 632 |
+| 1073434 | 2026-11-29 11:29 | jojo0 | MOT20 lr=1.25e-4 harm=1 sqrt-size e100 (e5e142f) | Finished | 66.287 | 68.749 | 64.099 | 82.170 | 77.475 | 671 |
+| 1073599 | 2026-11-29 14:45 | shangqingnie | MOT20 harm=0.5 sqrt-size e100 | Finished | 66.236 | 68.435 | 64.294 | 81.788 | 77.732 | 649 |
+| 1074799 | 2026-11-30 08:11 | jojo0 | MOT20 rank=12 lr=1e-4 sqrt-size e100 | Finished | 66.490 | 68.866 | 64.374 | 82.256 | 77.841 | 656 |
+| 1074991 | 2026-11-30 11:29 | shangqingnie | MOT20 rank=24 lr=1e-4 sqrt-size e100 | Finished | 66.599 | 69.206 | 64.265 | 82.445 | 77.666 | 640 |
+| 1076797 | 2026-12-01 08:12 | jojo0 | MOT20 R1 motion_loss_weight=2.0 sqrt-size e100 (20261201) | Finished | 64.743 | 66.356 | 63.383 | 79.836 | 76.412 | 803 |
+| 1076907 | 2026-12-01 09:34 | shangqingnie | MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201) | Finished | 66.750 | 69.464 | 64.319 | 82.771 | 77.753 | 589 |
 
 ## MOT17（phase 16382，competition 10049）
 
-台账内最佳：**68.229** — MOT17 harm=1.5 lr=2e-5 (init r1-MOT20 harm2 d0)（#1070802，2026-11-27 12:23）
+台账内最佳：**68.322** — MOT17 harm=2 lr=2.5e-5 (init #1068664)（#1074800，2026-11-30 08:11）
 
 | 提交 ID | 时间（本地） | 账号 | 实验 | 状态 | HOTA | AssA | DetA | IDF1 | MOTA | IDSW |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
@@ -67,6 +81,14 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1069953 | 2026-11-27 00:54 | shangqingnie | MOT17 harm=1.5 dropout=0 (init r1-MOT20 harm2 d0) | Finished | 68.028 | 69.901 | 66.508 | 84.464 | 82.098 | 804 |
 | 1070802 | 2026-11-27 12:23 | jojo0 | MOT17 harm=1.5 lr=2e-5 (init r1-MOT20 harm2 d0) | Finished | 68.229 | 70.349 | 66.467 | 84.727 | 82.066 | 825 |
 | 1070817 | 2026-11-27 12:39 | shangqingnie | MOT17 harm=1.5 lr=1e-5 (init MOT20 harm1 e100 #1063086) | Finished | 68.167 | 70.094 | 66.589 | 84.680 | 82.111 | 855 |
+| 1072358 | 2026-11-28 15:34 | jojo0 | MOT17 harm=1.5 lr=2e-5 (init MOT20 harm1 e100 #1063086) | Finished | 67.691 | 69.325 | 66.394 | 84.139 | 81.703 | 921 |
+| 1072366 | 2026-11-28 15:45 | shangqingnie | MOT17 harm=1.5 lr=3e-5 (init MOT20 harm2 e100 #1068664) | Finished | 68.176 | 70.187 | 66.520 | 84.647 | 82.120 | 747 |
+| 1073455 | 2026-11-29 11:53 | jojo0 | MOT17 harm=1.5 lr=2.5e-5 (init #1068664) | Finished | 68.167 | 70.222 | 66.466 | 84.708 | 82.033 | 762 |
+| 1073467 | 2026-11-29 12:14 | shangqingnie | MOT17 harm=2 lr=2e-5 (init #1068664) | Finished | 68.254 | 70.496 | 66.383 | 85.109 | 82.092 | 768 |
+| 1074800 | 2026-11-30 08:11 | jojo0 | MOT17 harm=2 lr=2.5e-5 (init #1068664) | Finished | 68.322 | 70.609 | 66.406 | 85.195 | 82.092 | 747 |
+| 1074816 | 2026-11-30 08:25 | shangqingnie | MOT17 harm=2.5 lr=2e-5 (init #1068664) | Finished | 67.833 | 70.014 | 66.023 | 84.682 | 81.501 | 801 |
+| 1076805 | 2026-12-01 08:33 | jojo0 | MOT17 R1 warmup=208 lr=2.5e-5 harm=2 (init #1068664) | Finished | 68.045 | 70.179 | 66.278 | 85.002 | 81.847 | 777 |
+| 1076908 | 2026-12-01 09:38 | shangqingnie | MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664) | Finished | 68.322 | 70.609 | 66.406 | 85.195 | 82.092 | 747 |
 
 ## DanceTrack（phase 24635，competition None）
 

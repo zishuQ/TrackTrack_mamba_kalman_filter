@@ -1,0 +1,187 @@
+{
+  "auto_run": true,
+  "can_make_submissions_public": true,
+  "children": [],
+  "created_when": "2026-11-30T00:11:05.464706Z",
+  "description": "",
+  "fact_sheet_answers": null,
+  "filename": "MOT17.zip",
+  "has_children": false,
+  "id": 1074800,
+  "is_public": false,
+  "is_soft_deleted": false,
+  "is_specific_task_re_run": false,
+  "leaderboard": null,
+  "name": "",
+  "on_leaderboard": false,
+  "owner": "jojo0",
+  "parent": null,
+  "participant_group_name": null,
+  "phase": 16382,
+  "phase_name": "Testing Phase",
+  "pk": 1074800,
+  "scores": [
+    {
+      "column_key": "HOTA",
+      "id": 3432522,
+      "index": 0,
+      "is_primary": true,
+      "precision": 1,
+      "score": "68.3220000000"
+    },
+    {
+      "column_key": "MOTA",
+      "id": 3432530,
+      "index": 1,
+      "is_primary": false,
+      "precision": 1,
+      "score": "82.0920000000"
+    },
+    {
+      "column_key": "IDF1",
+      "id": 3432539,
+      "index": 2,
+      "is_primary": false,
+      "precision": 1,
+      "score": "85.1950000000"
+    },
+    {
+      "column_key": "MT",
+      "id": 3432536,
+      "index": 3,
+      "is_primary": false,
+      "precision": 2,
+      "score": "1308.0000000000"
+    },
+    {
+      "column_key": "ML",
+      "id": 3432537,
+      "index": 4,
+      "is_primary": false,
+      "precision": 2,
+      "score": "339.0000000000"
+    },
+    {
+      "column_key": "CLR_FP",
+      "id": 3432534,
+      "index": 5,
+      "is_primary": false,
+      "precision": 2,
+      "score": "26145.0000000000"
+    },
+    {
+      "column_key": "CLR_FN",
+      "id": 3432533,
+      "index": 6,
+      "is_primary": false,
+      "precision": 2,
+      "score": "74151.0000000000"
+    },
+    {
+      "column_key": "CLR_Re",
+      "id": 3432531,
+      "index": 7,
+      "is_primary": false,
+      "precision": 1,
+      "score": "86.8580000000"
+    },
+    {
+      "column_key": "CLR_Pr",
+      "id": 3432532,
+      "index": 8,
+      "is_primary": false,
+      "precision": 1,
+      "score": "94.9350000000"
+    },
+    {
+      "column_key": "AssA",
+      "id": 3432524,
+      "index": 9,
+      "is_primary": false,
+      "precision": 1,
+      "score": "70.6090000000"
+    },
+    {
+      "column_key": "DetA",
+      "id": 3432523,
+      "index": 10,
+      "is_primary": false,
+      "precision": 1,
+      "score": "66.4060000000"
+    },
+    {
+      "column_key": "AssRe",
+      "id": 3432527,
+      "index": 11,
+      "is_primary": false,
+      "precision": 1,
+      "score": "75.6200000000"
+    },
+    {
+      "column_key": "AssPr",
+      "id": 3432528,
+      "index": 12,
+      "is_primary": false,
+      "precision": 1,
+      "score": "81.8130000000"
+    },
+    {
+      "column_key": "DetRe",
+      "id": 3432525,
+      "index": 13,
+      "is_primary": false,
+      "precision": 1,
+      "score": "72.1200000000"
+    },
+    {
+      "column_key": "DetPr",
+      "id": 3432526,
+      "index": 14,
+      "is_primary": false,
+      "precision": 1,
+      "score": "78.8270000000"
+    },
+    {
+      "column_key": "LocA",
+      "id": 3432529,
+      "index": 15,
+      "is_primary": false,
+      "precision": 1,
+      "score": "83.4710000000"
+    },
+    {
+      "column_key": "IDSW",
+      "id": 3432535,
+      "index": 17,
+      "is_primary": false,
+      "precision": 2,
+      "score": "747.0000000000"
+    },
+    {
+      "column_key": "Frag",
+      "id": 3432538,
+      "index": 18,
+      "is_primary": false,
+      "precision": 2,
+      "score": "1419.0000000000"
+    }
+  ],
+  "status": "Finished",
+  "status_details": "scoring_hostname-worker5",
+  "task": {
+    "created_by": 25871,
+    "created_when": "2025-08-04T22:17:17.328239Z",
+    "description": "Upload the predictions against the test set of MOTChallenge-17.",
+    "id": 20803,
+    "ingestion_only_during_scoring": false,
+    "ingestion_program": null,
+    "input_data": null,
+    "is_public": false,
+    "key": "c4113629-732e-41bf-9a29-ab837ba1218c",
+    "name": "MOT172 Test set submissions",
+    "reference_data": "a96ba329-2072-4451-80ae-e13d11628c31",
+    "scoring_program": "e1e6e120-379e-44c9-9b2c-b557a61e52cc",
+    "shared_with": [],
+    "validated": false
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "dataset": "MOT17",
+  "official_scores": {
+    "HOTA": 68.322,
+    "AssA": 70.609,
+    "DetA": 66.406,
+    "IDF1": 85.195,
+    "MOTA": 82.092,
+    "IDSW": 747,
+    "Frag": 1419
+  },
+  "submission": {
+    "id": 1074800,
+    "status": "Finished",
+    "created_when": "2026-11-30T00:11:05.464706Z"
+  },
+  "weight": {
+    "file": "epoch_050.pt",
+    "epoch": 50,
+    "global_step": 5200,
+    "sha256": "f61bdcf6a56b7309361adec7d8e1736c7fbd047cddaf4a08503aa06cdba3eb68",
+    "size_bytes": 14623103
+  },
+  "package": {
+    "file": "MOT17.zip",
+    "sha256": "42d99bfc768fb459ea8cc5b656aa0028d8ec80c3508957c7f7875727dfe36898",
+    "size_bytes": 5144114
+  },
+  "recipe": {
+    "dataset": "MOT17",
+    "split": "train",
+    "sequences": 7,
+    "epochs": 50,
+    "total_steps": 5200,
+    "warmup_steps": 104,
+    "shards": 1,
+    "sequence_sampling": "sample-proportional",
+    "sequence_sampling_power": 1.0,
+    "batch_size": 1024,
+    "lr": 2.5e-05,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "dropout": 0.0,
+    "motion_harm_weight": 2.0,
+    "column_weight": 50.0,
+    "architecture_variant": "query_film_bilinear",
+    "appearance_proj_dim": 256
+  },
+  "init": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/mot_round1_harm2_d0_20261125/mot20/groups/appearance_row_column/checkpoints/epoch_100.pt",
+  "init_sha256": "fe7896f6e1001e885de306cb6a05baa3cfd89f6a029aaebf714e1a26a0832c57",
+  "source_paths": {
+    "weight": "outputs/agentguard/experiments/mot17_lr2p5e5_harm2_20261130/groups/appearance_row_column/checkpoints/epoch_050.pt",
+    "group": "outputs/agentguard/experiments/mot17_lr2p5e5_harm2_20261130/groups/appearance_row_column",
+    "submission": "outputs/agentguard/experiments/mot17_lr2p5e5_harm2_20261130/submissions/MOT17_submission.json",
+    "zip": "outputs/agentguard/experiments/mot17_lr2p5e5_harm2_20261130/submissions/MOT17.zip"
+  },
+  "note": "MOT17 current best: harm=2 with LR 2.5e-5 on the #1068664 initialiser (2026-11-30). Replaces keep/MOT17_68.229_1070802.",
+  "verified_copy": true
+}

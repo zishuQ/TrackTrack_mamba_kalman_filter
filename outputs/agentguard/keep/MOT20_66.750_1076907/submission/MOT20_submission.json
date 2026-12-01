@@ -2,185 +2,185 @@
   "auto_run": true,
   "can_make_submissions_public": true,
   "children": [],
-  "created_when": "2026-11-27T04:23:30.609719Z",
+  "created_when": "2026-12-01T01:34:20.972896Z",
   "description": "",
   "fact_sheet_answers": null,
-  "filename": "MOT17.zip",
+  "filename": "MOT20.zip",
   "has_children": false,
-  "id": 1070802,
+  "id": 1076907,
   "is_public": false,
   "is_soft_deleted": false,
   "is_specific_task_re_run": false,
   "leaderboard": null,
   "name": "",
   "on_leaderboard": false,
-  "owner": "jojo0",
+  "owner": "shangqingnie",
   "parent": null,
   "participant_group_name": null,
-  "phase": 16382,
+  "phase": 16383,
   "phase_name": "Testing Phase",
-  "pk": 1070802,
+  "pk": 1076907,
   "scores": [
     {
       "column_key": "HOTA",
-      "id": 3410892,
+      "id": 3442416,
       "index": 0,
       "is_primary": true,
       "precision": 1,
-      "score": "68.2290000000"
+      "score": "66.7500000000"
     },
     {
       "column_key": "MOTA",
-      "id": 3410900,
+      "id": 3442424,
       "index": 1,
       "is_primary": false,
       "precision": 1,
-      "score": "82.0660000000"
+      "score": "77.7530000000"
     },
     {
       "column_key": "IDF1",
-      "id": 3410909,
+      "id": 3442433,
       "index": 2,
       "is_primary": false,
       "precision": 1,
-      "score": "84.7270000000"
+      "score": "82.7710000000"
     },
     {
       "column_key": "MT",
-      "id": 3410906,
+      "id": 3442430,
       "index": 3,
       "is_primary": false,
       "precision": 2,
-      "score": "1326.0000000000"
+      "score": "853.0000000000"
     },
     {
       "column_key": "ML",
-      "id": 3410907,
+      "id": 3442431,
       "index": 4,
       "is_primary": false,
       "precision": 2,
-      "score": "339.0000000000"
+      "score": "140.0000000000"
     },
     {
       "column_key": "CLR_FP",
-      "id": 3410904,
+      "id": 3442428,
       "index": 5,
       "is_primary": false,
       "precision": 2,
-      "score": "25989.0000000000"
+      "score": "25182.0000000000"
     },
     {
       "column_key": "CLR_FN",
-      "id": 3410903,
+      "id": 3442427,
       "index": 6,
       "is_primary": false,
       "precision": 2,
-      "score": "74373.0000000000"
+      "score": "89343.0000000000"
     },
     {
       "column_key": "CLR_Re",
-      "id": 3410901,
+      "id": 3442425,
       "index": 7,
       "is_primary": false,
       "precision": 1,
-      "score": "86.8190000000"
+      "score": "82.7330000000"
     },
     {
       "column_key": "CLR_Pr",
-      "id": 3410902,
+      "id": 3442426,
       "index": 8,
       "is_primary": false,
       "precision": 1,
-      "score": "94.9620000000"
+      "score": "94.4440000000"
     },
     {
       "column_key": "AssA",
-      "id": 3410894,
+      "id": 3442418,
       "index": 9,
       "is_primary": false,
       "precision": 1,
-      "score": "70.3490000000"
+      "score": "69.4640000000"
     },
     {
       "column_key": "DetA",
-      "id": 3410893,
+      "id": 3442417,
       "index": 10,
       "is_primary": false,
       "precision": 1,
-      "score": "66.4670000000"
+      "score": "64.3190000000"
     },
     {
       "column_key": "AssRe",
-      "id": 3410897,
+      "id": 3442421,
       "index": 11,
       "is_primary": false,
       "precision": 1,
-      "score": "75.4180000000"
+      "score": "73.7500000000"
     },
     {
       "column_key": "AssPr",
-      "id": 3410898,
+      "id": 3442422,
       "index": 12,
       "is_primary": false,
       "precision": 1,
-      "score": "81.7340000000"
+      "score": "82.6990000000"
     },
     {
       "column_key": "DetRe",
-      "id": 3410895,
+      "id": 3442419,
       "index": 13,
       "is_primary": false,
       "precision": 1,
-      "score": "72.1840000000"
+      "score": "69.7050000000"
     },
     {
       "column_key": "DetPr",
-      "id": 3410896,
+      "id": 3442420,
       "index": 14,
       "is_primary": false,
       "precision": 1,
-      "score": "78.9550000000"
+      "score": "79.5720000000"
     },
     {
       "column_key": "LocA",
-      "id": 3410899,
+      "id": 3442423,
       "index": 15,
       "is_primary": false,
       "precision": 1,
-      "score": "83.5950000000"
+      "score": "84.2780000000"
     },
     {
       "column_key": "IDSW",
-      "id": 3410905,
+      "id": 3442429,
       "index": 17,
       "is_primary": false,
       "precision": 2,
-      "score": "825.0000000000"
+      "score": "589.0000000000"
     },
     {
       "column_key": "Frag",
-      "id": 3410908,
+      "id": 3442432,
       "index": 18,
       "is_primary": false,
       "precision": 2,
-      "score": "1368.0000000000"
+      "score": "754.0000000000"
     }
   ],
   "status": "Finished",
-  "status_details": "scoring_hostname-worker1",
+  "status_details": "scoring_hostname-worker8",
   "task": {
     "created_by": 25871,
-    "created_when": "2025-08-04T22:17:17.328239Z",
-    "description": "Upload the predictions against the test set of MOTChallenge-17.",
-    "id": 20803,
+    "created_when": "2025-08-04T22:18:36.263139Z",
+    "description": "Upload the predictions against the test set of MOTChallenge-20.",
+    "id": 20804,
     "ingestion_only_during_scoring": false,
     "ingestion_program": null,
     "input_data": null,
     "is_public": false,
-    "key": "c4113629-732e-41bf-9a29-ab837ba1218c",
-    "name": "MOT172 Test set submissions",
-    "reference_data": "a96ba329-2072-4451-80ae-e13d11628c31",
-    "scoring_program": "e1e6e120-379e-44c9-9b2c-b557a61e52cc",
+    "key": "08d6c1f3-6203-4067-824f-f72c30130693",
+    "name": "MOT20 Test set submissions",
+    "reference_data": "6e5d4db0-94a1-4575-821f-85b6b09b9aad",
+    "scoring_program": "52561a3b-501e-407e-8e23-a893d26dc54b",
     "shared_with": [],
     "validated": false
   }
