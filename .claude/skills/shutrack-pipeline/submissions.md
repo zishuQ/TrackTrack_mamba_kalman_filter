@@ -1,17 +1,17 @@
-# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-01）
+# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-02）
 
 每次提交出分后在此追加；`submissions.json` 为机器可读版本。
-范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-01）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
+范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-02）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-12-01）
+## 今日使用（UTC 2026-12-02）
 
-- #1076797 MOT20 jojo0 — MOT20 R1 motion_loss_weight=2.0 sqrt-size e100 (20261201)（HOTA 64.743，Finished）
-- #1076805 MOT17 jojo0 — MOT17 R1 warmup=208 lr=2.5e-5 harm=2 (init #1068664)（HOTA 68.045，Finished）
-- #1076806 SportsMOT jojo0 — SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink)（HOTA 76.039，Finished）
-- #1076907 MOT20 shangqingnie — MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201)（HOTA 66.750，Finished）
-- #1076908 MOT17 shangqingnie — MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664)（HOTA 68.322，Finished）
-- #1076994 SportsMOT shangqingnie — SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink)（HOTA 76.031，Finished）
+- #1078458 MOT20 - — recorded locally（HOTA 66.576，Finished）
+- #1078459 MOT17 - — recorded locally（HOTA 68.227，Finished）
+- #1078460 SportsMOT - — recorded locally（HOTA 76.115，Finished）
+- #1078541 SportsMOT - — recorded locally（HOTA 75.694，Finished）
+- #1078552 MOT17 - — recorded locally（HOTA 68.174，Finished）
+- #1078647 MOT20 - — recorded locally（HOTA 66.622，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -41,6 +41,8 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1074918 | 2026-11-30 10:10 | shangqingnie | SportsMOT harm=4 trainval90 e100 column=50 rank_tau=0.08 (post+AFLink) | Finished | 75.805 | 65.126 | 88.315 | 76.777 | 96.518 | 1876 |
 | 1076806 | 2026-12-01 08:33 | jojo0 | SportsMOT R1 motion_loss_weight=2.0 trainval90 e100 (post+AFLink) | Finished | 76.039 | 65.573 | 88.258 | 77.109 | 96.490 | 1891 |
 | 1076994 | 2026-12-01 11:14 | shangqingnie | SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink) | Finished | 76.031 | 65.417 | 88.450 | 77.037 | 96.635 | 1855 |
+| 1078460 | 2026-12-02 08:12 | - | recorded locally | Finished | 76.115 | 65.589 | 88.411 | 77.187 | 96.565 | 1843 |
+| 1078541 | 2026-12-02 09:49 | - | recorded locally | Finished | 75.694 | 64.988 | 88.248 | 76.746 | 96.535 | 1893 |
 
 ## MOT20（phase 16383，competition 10050）
 
@@ -66,6 +68,8 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1074991 | 2026-11-30 11:29 | shangqingnie | MOT20 rank=24 lr=1e-4 sqrt-size e100 | Finished | 66.599 | 69.206 | 64.265 | 82.445 | 77.666 | 640 |
 | 1076797 | 2026-12-01 08:12 | jojo0 | MOT20 R1 motion_loss_weight=2.0 sqrt-size e100 (20261201) | Finished | 64.743 | 66.356 | 63.383 | 79.836 | 76.412 | 803 |
 | 1076907 | 2026-12-01 09:34 | shangqingnie | MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201) | Finished | 66.750 | 69.464 | 64.319 | 82.771 | 77.753 | 589 |
+| 1078458 | 2026-12-02 08:11 | - | recorded locally | Finished | 66.576 | 69.046 | 64.372 | 82.330 | 77.872 | 608 |
+| 1078647 | 2026-12-02 11:02 | - | recorded locally | Finished | 66.622 | 69.220 | 64.295 | 82.562 | 77.699 | 652 |
 
 ## MOT17（phase 16382，competition 10049）
 
@@ -91,6 +95,8 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1074816 | 2026-11-30 08:25 | shangqingnie | MOT17 harm=2.5 lr=2e-5 (init #1068664) | Finished | 67.833 | 70.014 | 66.023 | 84.682 | 81.501 | 801 |
 | 1076805 | 2026-12-01 08:33 | jojo0 | MOT17 R1 warmup=208 lr=2.5e-5 harm=2 (init #1068664) | Finished | 68.045 | 70.179 | 66.278 | 85.002 | 81.847 | 777 |
 | 1076908 | 2026-12-01 09:38 | shangqingnie | MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664) | Finished | 68.322 | 70.609 | 66.406 | 85.195 | 82.092 | 747 |
+| 1078459 | 2026-12-02 08:11 | - | recorded locally | Finished | 68.227 | 70.516 | 66.314 | 85.058 | 81.966 | 801 |
+| 1078552 | 2026-12-02 10:03 | - | recorded locally | Finished | 68.174 | 70.355 | 66.361 | 84.973 | 82.066 | 738 |
 
 ## DanceTrack（phase 24635，competition None）
 
