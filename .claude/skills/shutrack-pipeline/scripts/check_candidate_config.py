@@ -32,7 +32,17 @@ KEYS = (
     "lr", "weight_decay", "seed", "dropout", "motion_harm_weight",
     "motion_loss_weight", "column_weight", "rank_weight", "rank_alpha",
     "rank_tau", "architecture_variant", "appearance_proj_dim",
+    "appearance_fallback_mode", "appearance_fallback_target_mode",
+    "appearance_fallback_weight_mode",
 )
+
+# Mirrors tools/train_supervision_groups.py::APPEARANCE_FALLBACK_MODES.
+FALLBACK_MODES = {
+    "legacy": ("legacy", "unit"),
+    "confidence-weighted": ("confidence", "confidence"),
+    "legacy-confidence-weighted": ("legacy", "confidence"),
+    "confidence-unit": ("confidence", "unit"),
+}
 
 
 def fingerprint(config: dict) -> tuple:
@@ -41,6 +51,11 @@ def fingerprint(config: dict) -> tuple:
     normalised.setdefault("motion_loss_weight", 1.0)
     normalised.setdefault("motion_harm_weight", 1.0)
     normalised.setdefault("dropout", 0.0)
+    normalised.setdefault("appearance_fallback_mode", "legacy")
+    mode = normalised.get("appearance_fallback_mode", "legacy")
+    target, weight = FALLBACK_MODES.get(mode, ("legacy", "unit"))
+    normalised.setdefault("appearance_fallback_target_mode", target)
+    normalised.setdefault("appearance_fallback_weight_mode", weight)
     return tuple((key, json.dumps(normalised.get(key), sort_keys=True)) for key in KEYS)
 
 
