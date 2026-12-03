@@ -1,17 +1,17 @@
-# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-02）
+# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-03）
 
 每次提交出分后在此追加；`submissions.json` 为机器可读版本。
-范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-02）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
+范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-03）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-12-02）
+## 今日使用（UTC 2026-12-03）
 
-- #1078458 MOT20 - — recorded locally（HOTA 66.576，Finished）
-- #1078459 MOT17 - — recorded locally（HOTA 68.227，Finished）
-- #1078460 SportsMOT - — recorded locally（HOTA 76.115，Finished）
-- #1078541 SportsMOT - — recorded locally（HOTA 75.694，Finished）
-- #1078552 MOT17 - — recorded locally（HOTA 68.174，Finished）
-- #1078647 MOT20 - — recorded locally（HOTA 66.622，Finished）
+- #1080289 MOT20 jojo0 — MOT20 R1 e80 (20261203)（HOTA 66.631，Finished）
+- #1080290 MOT17 jojo0 — MOT17 R1 e40 (init #1068664) (20261203)（HOTA 68.289，Finished）
+- #1080291 SportsMOT jojo0 — SportsMOT R1 e80 trainval90 (post+AFLink) (20261203)（HOTA 76.016，Finished）
+- #1080302 MOT17 shangqingnie — MOT17 R2 e60 fallback (init #1068664) (20261203)（HOTA 68.278，Finished）
+- #1080499 MOT20 shangqingnie — MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203)（HOTA 66.817，Finished）
+- #1080501 SportsMOT shangqingnie — SportsMOT R2 e120 fallback trainval90 (post+AFLink) (20261203)（HOTA 75.948，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -43,10 +43,12 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1076994 | 2026-12-01 11:14 | shangqingnie | SportsMOT R2 motion_loss_weight=0.5 trainval90 e100 (post+AFLink) | Finished | 76.031 | 65.417 | 88.450 | 77.037 | 96.635 | 1855 |
 | 1078460 | 2026-12-02 08:12 | - | recorded locally | Finished | 76.115 | 65.589 | 88.411 | 77.187 | 96.565 | 1843 |
 | 1078541 | 2026-12-02 09:49 | - | recorded locally | Finished | 75.694 | 64.988 | 88.248 | 76.746 | 96.535 | 1893 |
+| 1080291 | 2026-12-03 08:12 | jojo0 | SportsMOT R1 e80 trainval90 (post+AFLink) (20261203) | Finished | 76.016 | 65.421 | 88.409 | 76.987 | 96.621 | 1857 |
+| 1080501 | 2026-12-03 11:30 | shangqingnie | SportsMOT R2 e120 fallback trainval90 (post+AFLink) (20261203) | Finished | 75.948 | 65.335 | 88.369 | 76.942 | 96.603 | 1854 |
 
 ## MOT20（phase 16383，competition 10050）
 
-台账内最佳：**66.750** — MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201)（#1076907，2026-12-01 09:34）
+台账内最佳：**66.817** — MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203)（#1080499，2026-12-03 11:29）
 
 | 提交 ID | 时间（本地） | 账号 | 实验 | 状态 | HOTA | AssA | DetA | IDF1 | MOTA | IDSW |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
@@ -70,6 +72,8 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1076907 | 2026-12-01 09:34 | shangqingnie | MOT20 R2 motion_loss_weight=0.5 sqrt-size e100 (20261201) | Finished | 66.750 | 69.464 | 64.319 | 82.771 | 77.753 | 589 |
 | 1078458 | 2026-12-02 08:11 | - | recorded locally | Finished | 66.576 | 69.046 | 64.372 | 82.330 | 77.872 | 608 |
 | 1078647 | 2026-12-02 11:02 | - | recorded locally | Finished | 66.622 | 69.220 | 64.295 | 82.562 | 77.699 | 652 |
+| 1080289 | 2026-12-03 08:11 | jojo0 | MOT20 R1 e80 (20261203) | Finished | 66.631 | 69.189 | 64.350 | 82.407 | 77.811 | 617 |
+| 1080499 | 2026-12-03 11:29 | shangqingnie | MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203) | Finished | 66.817 | 69.556 | 64.359 | 82.867 | 77.834 | 602 |
 
 ## MOT17（phase 16382，competition 10049）
 
@@ -97,6 +101,8 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1076908 | 2026-12-01 09:38 | shangqingnie | MOT17 R2 warmup=104 lr=2.5e-5 harm=2 (init #1068664) | Finished | 68.322 | 70.609 | 66.406 | 85.195 | 82.092 | 747 |
 | 1078459 | 2026-12-02 08:11 | - | recorded locally | Finished | 68.227 | 70.516 | 66.314 | 85.058 | 81.966 | 801 |
 | 1078552 | 2026-12-02 10:03 | - | recorded locally | Finished | 68.174 | 70.355 | 66.361 | 84.973 | 82.066 | 738 |
+| 1080290 | 2026-12-03 08:11 | jojo0 | MOT17 R1 e40 (init #1068664) (20261203) | Finished | 68.289 | 70.588 | 66.365 | 85.184 | 82.000 | 786 |
+| 1080302 | 2026-12-03 08:32 | shangqingnie | MOT17 R2 e60 fallback (init #1068664) (20261203) | Finished | 68.278 | 70.537 | 66.387 | 85.084 | 82.001 | 771 |
 
 ## DanceTrack（phase 24635，competition None）
 
