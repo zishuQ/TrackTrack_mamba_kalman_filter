@@ -1,6 +1,6 @@
 # MOT20 dataset card
 
-> Last verified: 2026-12-01. Scores/bests are authoritative in
+> Last verified: 2026-12-03. Scores/bests are authoritative in
 > `submissions.json`; this page is the recipe snapshot.
 
 ## Data and sequences
@@ -22,7 +22,8 @@ tau 0.1 / column 50, harm 1.
 | Recipe | Command highlights | Steps | Official |
 |---|---|---:|---|
 | formal e100 (sqrt-size) | harm=1, dropout 0, 4 shards × 100, warmup 271 | 27,100 | **66.637**, #1063086 |
-| mlw=0.5 e100 (sqrt-size) | `--motion-loss-weight 0.5` (R2 of 2026-12-01; R1 mlw=2.0 scored 64.743, #1076797), harm=1, dropout 0, warmup 271 | 27,100 | **66.750**, #1076907 (current best) |
+| mlw=0.5 e100 (sqrt-size) | `--motion-loss-weight 0.5` (R2 of 2026-12-01; R1 mlw=2.0 scored 64.743, #1076797), harm=1, dropout 0, warmup 271 | 27,100 | **66.750**, #1076907 (prior best; superseded 2026-12-03) |
+| mlw=0.5 e120 (sqrt-size) | fallback R2 of 2026-12-03 (R1 e80 scored 66.631, #1080289): same recipe, `--max-epochs 120` (32,520 steps), warmup 271 | 32,520 | **66.817**, #1080499 (current best) |
 | harm=2 e100 (sqrt-size) | same schedule, dropout 0 | 27,100 | 65.213, #1068664 |
 | harm=1.5 e100 (sqrt-size) | same schedule, dropout 0 | 27,100 | 65.949, #1070250 |
 | harm=1 e100 (sqrt-size) | same schedule, dropout 0.05 | 27,100 | 66.481, #1069017 |
