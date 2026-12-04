@@ -6,7 +6,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 
 ## 今日使用（UTC 2026-12-04）
 
-- #1081852 MOT20 - — recorded locally（HOTA -，Submitted）
+- #1081852 MOT20 - — recorded locally（HOTA 66.691，Finished）
 - #1081853 MOT17 - — recorded locally（HOTA 68.309，Finished）
 - #1081855 SportsMOT - — recorded locally（HOTA 75.937，Finished）
 - #1081883 MOT17 - — recorded locally（HOTA 68.367，Finished）
@@ -73,7 +73,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1078647 | 2026-12-02 11:02 | - | recorded locally | Finished | 66.622 | 69.220 | 64.295 | 82.562 | 77.699 | 652 |
 | 1080289 | 2026-12-03 08:11 | jojo0 | MOT20 R1 e80 (20261203) | Finished | 66.631 | 69.189 | 64.350 | 82.407 | 77.811 | 617 |
 | 1080499 | 2026-12-03 11:29 | shangqingnie | MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203) | Finished | 66.817 | 69.556 | 64.359 | 82.867 | 77.834 | 602 |
-| 1081852 | 2026-12-04 08:10 | - | recorded locally | Submitted | - | - | - | - | - | - |
+| 1081852 | 2026-12-04 08:10 | - | recorded locally | Finished | 66.691 | 69.376 | 64.285 | 82.688 | 77.772 | 600 |
 
 ## MOT17（phase 16382，competition 10049）
 

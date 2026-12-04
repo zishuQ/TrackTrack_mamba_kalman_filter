@@ -1,6 +1,6 @@
 {
   "note": "Every Codabench submission under jojo0/shangqingnie for the four tracking competitions (full history). Append new rows after each submission resolves; scores are official test scores.",
-  "updated_at": "2026-12-04 08:40",
+  "updated_at": "2026-12-04 08:41",
   "count": 73,
   "submissions": [
     {
@@ -2079,11 +2079,30 @@
       "competition": 10050,
       "task": 20804,
       "account": null,
-      "status": "Submitted",
+      "status": "Finished",
       "created_when": "2026-12-04T00:10:58.003207Z",
       "experiment": "recorded locally",
       "filename": null,
-      "scores": {},
+      "scores": {
+        "HOTA": "66.6910000000",
+        "MOTA": "77.7720000000",
+        "IDF1": "82.6880000000",
+        "MT": "854.0000000000",
+        "ML": "142.0000000000",
+        "CLR_FP": "25072.0000000000",
+        "CLR_FN": "89341.0000000000",
+        "CLR_Re": "82.7340000000",
+        "CLR_Pr": "94.4670000000",
+        "AssA": "69.3760000000",
+        "DetA": "64.2850000000",
+        "AssRe": "73.6250000000",
+        "AssPr": "82.6950000000",
+        "DetRe": "69.6760000000",
+        "DetPr": "79.5580000000",
+        "LocA": "84.2590000000",
+        "IDSW": "600.0000000000",
+        "Frag": "795.0000000000"
+      },
       "record_file": "outputs/agentguard/experiments/mot20_epoch140_20261204/submissions/MOT20_submission.json",
       "created_local": "2026-12-04 08:10"
     },
