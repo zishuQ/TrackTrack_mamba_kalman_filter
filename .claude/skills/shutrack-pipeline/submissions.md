@@ -11,6 +11,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 - #1081855 SportsMOT - — recorded locally（HOTA 75.937，Finished）
 - #1081883 MOT17 - — recorded locally（HOTA 68.367，Finished）
 - #1081985 SportsMOT - — recorded locally（HOTA 76.320，Finished）
+- #1082101 MOT20 - — recorded locally（HOTA 66.786，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -76,6 +77,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1080289 | 2026-12-03 08:11 | jojo0 | MOT20 R1 e80 (20261203) | Finished | 66.631 | 69.189 | 64.350 | 82.407 | 77.811 | 617 |
 | 1080499 | 2026-12-03 11:29 | shangqingnie | MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203) | Finished | 66.817 | 69.556 | 64.359 | 82.867 | 77.834 | 602 |
 | 1081852 | 2026-12-04 08:10 | - | recorded locally | Finished | 66.691 | 69.376 | 64.285 | 82.688 | 77.772 | 600 |
+| 1082101 | 2026-12-04 12:17 | - | recorded locally | Finished | 66.786 | 69.465 | 64.385 | 82.879 | 77.891 | 592 |
 
 ## MOT17（phase 16382，competition 10049）
 
