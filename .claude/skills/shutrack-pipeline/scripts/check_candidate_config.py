@@ -29,11 +29,12 @@ EXP_ROOT = ROOT / "outputs/agentguard/experiments"
 KEYS = (
     "dataset", "split", "sequences", "epochs", "total_steps", "warmup_steps",
     "shards", "sequence_sampling", "sequence_sampling_power", "batch_size",
-    "lr", "weight_decay", "seed", "dropout", "motion_harm_weight",
-    "motion_loss_weight", "column_weight", "rank_weight", "rank_alpha",
-    "rank_tau", "architecture_variant", "appearance_proj_dim",
+    "lr", "weight_decay", "weight_decay_mode", "seed", "dropout",
+    "motion_harm_weight", "motion_loss_weight", "column_weight", "rank_weight",
+    "rank_alpha", "rank_tau", "architecture_variant", "appearance_proj_dim",
+    "d_model", "hce_layers",
     "appearance_fallback_mode", "appearance_fallback_target_mode",
-    "appearance_fallback_weight_mode",
+    "appearance_fallback_weight_mode", "weight_soup",
 )
 
 # Mirrors tools/train_supervision_groups.py::APPEARANCE_FALLBACK_MODES.
@@ -51,6 +52,9 @@ def fingerprint(config: dict) -> tuple:
     normalised.setdefault("motion_loss_weight", 1.0)
     normalised.setdefault("motion_harm_weight", 1.0)
     normalised.setdefault("dropout", 0.0)
+    normalised.setdefault("weight_decay_mode", "all")
+    normalised.setdefault("d_model", 128)
+    normalised.setdefault("hce_layers", 2)
     normalised.setdefault("appearance_fallback_mode", "legacy")
     mode = normalised.get("appearance_fallback_mode", "legacy")
     target, weight = FALLBACK_MODES.get(mode, ("legacy", "unit"))
