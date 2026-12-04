@@ -1,4 +1,4 @@
-# 保留的最高 test 权重与数据（2026-12-03）
+# 保留的最高 test 权重与数据（2026-12-04）
 
 规则：每个数据集只保留官方 test HOTA 最高的一个权重及其最小数据（权重、训练配置与曲线、提交记录、提交包、报告）。
 
@@ -11,10 +11,10 @@
 
 ## MOT17
 
-- HOTA **68.322**，提交 1074800（Finished，2026-11-30 08:11）
-- 提交包：`MOT17_68.322_1074800/submission/MOT17.zip`
-- 权重：`MOT17_68.322_1074800/weights/epoch_050.pt`（epoch 50，sha256 f61bdcf6a56b7309…）
-- 配方：harm=2.0、motion_loss_weight=None、dropout=0.0、LR=2.5e-05、5200 步、warmup 104、shards 1
+- HOTA **68.367**，提交 1081883（Finished，2026-12-04 08:39）
+- 提交包：`MOT17_68.367_1081883/submission/MOT17.zip`
+- 权重：`MOT17_68.367_1081883/weights/epoch_050.pt`（epoch 50，sha256 9cab5ba522aee37b…）
+- 配方：harm=2.0、motion_loss_weight=0.75、dropout=0.0、LR=2.5e-05、5200 步、warmup 104、shards 1
 
 ## SportsMOT
 
