@@ -1,6 +1,6 @@
 # MOT17 dataset card
 
-> Last verified: 2026-11-30. Scores/bests are authoritative in
+> Last verified: 2026-12-04. Scores/bests are authoritative in
 > `submissions.json`; this page is the recipe snapshot.
 
 ## Data and sequences
@@ -40,8 +40,10 @@ Doubling the fine-tune LR to 2e-5 (same initializer) scores **68.229**
 with LR 1e-5 scores 68.167 (#1070817).
 On 2026-11-29, harm=2 with LR 2e-5 (same #1068664 initialiser) scores
 68.254 (#1073467); harm=1.5 with LR 2.5e-5 scores 68.167 (#1073455).
-On 2026-11-30, harm=2 with LR 2.5e-5 (same initialiser) scores **68.322**
-(#1074800), the current best; harm=2.5 with LR 2e-5 scores 67.833 (#1074816).
+On 2026-11-30, harm=2 with LR 2.5e-5 (same initialiser) scores 68.322
+(#1074800); harm=2.5 with LR 2e-5 scores 67.833 (#1074816).
+On 2026-12-04, the same recipe with mlw=0.75 scores **68.367** (#1081883,
+shangqingnie), the current best (R1 mlw=0.5 scored 68.309, #1081853).
 The historical MOT20 formal e100 → MOT17 harm=1 recipe scored 67.827 (#1063098).
 
 The c (NSA reliability) MOT17 run used the old-gate ablation MOT20 e100 as
