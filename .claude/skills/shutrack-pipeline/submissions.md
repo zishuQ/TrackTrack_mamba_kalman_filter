@@ -1,17 +1,12 @@
-# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-05）
+# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-06）
 
 每次提交出分后在此追加；`submissions.json` 为机器可读版本。
-范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-05）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
+范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-06）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-12-05）
+## 今日使用（UTC 2026-12-06）
 
-- #1083151 MOT20 - — recorded locally（HOTA 66.232，Finished）
-- #1083152 MOT17 - — recorded locally（HOTA 68.247，Finished）
-- #1083153 MOT17 - — recorded locally（HOTA 68.288，Finished）
-- #1083154 SportsMOT - — recorded locally（HOTA 76.001，Finished）
-- #1083217 SportsMOT - — recorded locally（HOTA 75.936，Finished）
-- #1083936 MOT20 - — recorded locally（HOTA 66.442，Finished）
+- #1085164 MOT17 - — recorded locally（HOTA 67.283，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -115,6 +110,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1081883 | 2026-12-04 08:39 | - | recorded locally | Finished | 68.367 | 70.673 | 66.433 | 85.354 | 82.126 | 753 |
 | 1083152 | 2026-12-05 08:11 | - | recorded locally | Finished | 68.247 | 70.459 | 66.407 | 85.060 | 82.067 | 768 |
 | 1083153 | 2026-12-05 08:11 | - | recorded locally | Finished | 68.288 | 70.542 | 66.409 | 85.093 | 82.060 | 783 |
+| 1085164 | 2026-12-06 21:49 | - | recorded locally | Finished | 67.283 | 68.480 | 66.429 | 83.389 | 81.839 | 828 |
 
 ## DanceTrack（phase 24635，competition None）
 
