@@ -1,7 +1,7 @@
 {
   "note": "Every Codabench submission under jojo0/shangqingnie for the four tracking competitions (full history). Append new rows after each submission resolves; scores are official test scores.",
-  "updated_at": "2026-12-06 21:51",
-  "count": 82,
+  "updated_at": "2026-12-06 22:05",
+  "count": 83,
   "submissions": [
     {
       "id": 1062928,
@@ -2469,6 +2469,40 @@
       },
       "record_file": "outputs/agentguard/experiments/mot17_scratch_lr2p5e5_20261206/submissions/MOT17_submission.json",
       "created_local": "2026-12-06 21:49"
+    },
+    {
+      "id": 1085187,
+      "dataset": "MOT17",
+      "phase": 16382,
+      "competition": 10049,
+      "task": 20803,
+      "account": null,
+      "status": "Finished",
+      "created_when": "2026-12-06T14:04:14.601525Z",
+      "experiment": "recorded locally",
+      "filename": null,
+      "scores": {
+        "HOTA": "67.1000000000",
+        "MOTA": "81.9050000000",
+        "IDF1": "83.4590000000",
+        "MT": "1338.0000000000",
+        "ML": "333.0000000000",
+        "CLR_FP": "27348.0000000000",
+        "CLR_FN": "73905.0000000000",
+        "CLR_Re": "86.9020000000",
+        "CLR_Pr": "94.7170000000",
+        "AssA": "68.1620000000",
+        "DetA": "66.3780000000",
+        "AssRe": "73.5510000000",
+        "AssPr": "80.4600000000",
+        "DetRe": "72.2330000000",
+        "DetPr": "78.7290000000",
+        "LocA": "83.5390000000",
+        "IDSW": "846.0000000000",
+        "Frag": "1476.0000000000"
+      },
+      "record_file": "outputs/agentguard/experiments/mot17_scratch_lr1e4_20261206/submissions/MOT17_submission.json",
+      "created_local": "2026-12-06 22:04"
     }
   ]
 }

@@ -7,6 +7,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 ## 今日使用（UTC 2026-12-06）
 
 - #1085164 MOT17 - — recorded locally（HOTA 67.283，Finished）
+- #1085187 MOT17 - — recorded locally（HOTA 67.100，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -111,6 +112,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1083152 | 2026-12-05 08:11 | - | recorded locally | Finished | 68.247 | 70.459 | 66.407 | 85.060 | 82.067 | 768 |
 | 1083153 | 2026-12-05 08:11 | - | recorded locally | Finished | 68.288 | 70.542 | 66.409 | 85.093 | 82.060 | 783 |
 | 1085164 | 2026-12-06 21:49 | - | recorded locally | Finished | 67.283 | 68.480 | 66.429 | 83.389 | 81.839 | 828 |
+| 1085187 | 2026-12-06 22:04 | - | recorded locally | Finished | 67.100 | 68.162 | 66.378 | 83.459 | 81.905 | 846 |
 
 ## DanceTrack（phase 24635，competition None）
 
