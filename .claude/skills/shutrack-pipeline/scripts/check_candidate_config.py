@@ -30,6 +30,7 @@ KEYS = (
     "dataset", "split", "sequences", "epochs", "total_steps", "warmup_steps",
     "shards", "sequence_sampling", "sequence_sampling_power", "batch_size",
     "lr", "weight_decay", "weight_decay_mode", "seed", "dropout",
+    "init", "from_scratch",
     "motion_harm_weight", "motion_loss_weight", "column_weight", "rank_weight",
     "rank_alpha", "rank_tau", "architecture_variant", "appearance_proj_dim",
     "d_model", "hce_layers",
