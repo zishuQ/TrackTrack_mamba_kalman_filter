@@ -7,6 +7,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 ## 今日使用（UTC 2026-12-07）
 
 - #1085985 MOT17 - — recorded locally（HOTA 66.899，Finished）
+- #1087159 MOT20 - — recorded locally（HOTA 66.962，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -47,7 +48,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 
 ## MOT20（phase 16383，competition 10050）
 
-台账内最佳：**66.817** — MOT20 R2 e120 fallback sqrt-size mlw0.5 (20261203)（#1080499，2026-12-03 11:29）
+台账内最佳：**66.962** — recorded locally（#1087159，2026-12-07 18:32）
 
 | 提交 ID | 时间（本地） | 账号 | 实验 | 状态 | HOTA | AssA | DetA | IDF1 | MOTA | IDSW |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---:|
@@ -77,6 +78,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1082101 | 2026-12-04 12:17 | - | recorded locally | Finished | 66.786 | 69.465 | 64.385 | 82.879 | 77.891 | 592 |
 | 1083151 | 2026-12-05 08:11 | - | recorded locally | Finished | 66.232 | 68.415 | 64.304 | 81.967 | 77.696 | 661 |
 | 1083936 | 2026-12-05 23:29 | - | recorded locally | Finished | 66.442 | 68.814 | 64.329 | 82.162 | 77.783 | 652 |
+| 1087159 | 2026-12-07 18:32 | - | recorded locally | Finished | 66.962 | 69.629 | 64.570 | 82.975 | 78.087 | 593 |
 
 ## MOT17（phase 16382，competition 10049）
 

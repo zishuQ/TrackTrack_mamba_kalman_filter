@@ -2,191 +2,191 @@
   "auto_run": true,
   "can_make_submissions_public": true,
   "children": [],
-  "created_when": "2026-12-03T03:29:26.741487Z",
+  "created_when": "2026-12-07T10:32:04.214630Z",
   "description": "",
   "fact_sheet_answers": null,
   "filename": "MOT20.zip",
   "has_children": false,
-  "id": 1080499,
+  "id": 1087159,
   "is_public": false,
   "is_soft_deleted": false,
   "is_specific_task_re_run": false,
   "leaderboard": null,
   "name": "",
   "on_leaderboard": false,
-  "owner": "shangqingnie",
+  "owner": "jojo0",
   "parent": null,
   "participant_group_name": null,
   "phase": 16383,
   "phase_name": "Testing Phase",
-  "pk": 1080499,
+  "pk": 1087159,
   "scores": [
     {
       "column_key": "HOTA",
       "hidden": false,
-      "id": 3457127,
+      "id": 3490385,
       "index": 0,
       "is_primary": true,
       "precision": 1,
-      "score": "66.8170000000"
+      "score": "66.9620000000"
     },
     {
       "column_key": "MOTA",
       "hidden": false,
-      "id": 3457135,
+      "id": 3490393,
       "index": 1,
       "is_primary": false,
       "precision": 1,
-      "score": "77.8340000000"
+      "score": "78.0870000000"
     },
     {
       "column_key": "IDF1",
       "hidden": false,
-      "id": 3457144,
+      "id": 3490402,
       "index": 2,
       "is_primary": false,
       "precision": 1,
-      "score": "82.8670000000"
+      "score": "82.9750000000"
     },
     {
       "column_key": "MT",
       "hidden": false,
-      "id": 3457141,
+      "id": 3490399,
       "index": 3,
       "is_primary": false,
       "precision": 2,
-      "score": "854.0000000000"
+      "score": "855.0000000000"
     },
     {
       "column_key": "ML",
       "hidden": false,
-      "id": 3457142,
+      "id": 3490400,
       "index": 4,
       "is_primary": false,
       "precision": 2,
-      "score": "144.0000000000"
+      "score": "140.0000000000"
     },
     {
       "column_key": "CLR_FP",
       "hidden": false,
-      "id": 3457139,
+      "id": 3490397,
       "index": 5,
       "is_primary": false,
       "precision": 2,
-      "score": "24707.0000000000"
+      "score": "24369.0000000000"
     },
     {
       "column_key": "CLR_FN",
       "hidden": false,
-      "id": 3457138,
+      "id": 3490396,
       "index": 6,
       "is_primary": false,
       "precision": 2,
-      "score": "89384.0000000000"
+      "score": "88424.0000000000"
     },
     {
       "column_key": "CLR_Re",
       "hidden": false,
-      "id": 3457136,
+      "id": 3490394,
       "index": 7,
       "is_primary": false,
       "precision": 1,
-      "score": "82.7250000000"
+      "score": "82.9110000000"
     },
     {
       "column_key": "CLR_Pr",
       "hidden": false,
-      "id": 3457137,
+      "id": 3490395,
       "index": 8,
       "is_primary": false,
       "precision": 1,
-      "score": "94.5430000000"
+      "score": "94.6250000000"
     },
     {
       "column_key": "AssA",
       "hidden": false,
-      "id": 3457129,
+      "id": 3490387,
       "index": 9,
       "is_primary": false,
       "precision": 1,
-      "score": "69.5560000000"
+      "score": "69.6290000000"
     },
     {
       "column_key": "DetA",
       "hidden": false,
-      "id": 3457128,
+      "id": 3490386,
       "index": 10,
       "is_primary": false,
       "precision": 1,
-      "score": "64.3590000000"
+      "score": "64.5700000000"
     },
     {
       "column_key": "AssRe",
       "hidden": false,
-      "id": 3457132,
+      "id": 3490390,
       "index": 11,
       "is_primary": false,
       "precision": 1,
-      "score": "73.7620000000"
+      "score": "73.8890000000"
     },
     {
       "column_key": "AssPr",
       "hidden": false,
-      "id": 3457133,
+      "id": 3490391,
       "index": 12,
       "is_primary": false,
       "precision": 1,
-      "score": "82.8210000000"
+      "score": "82.7990000000"
     },
     {
       "column_key": "DetRe",
       "hidden": false,
-      "id": 3457130,
+      "id": 3490388,
       "index": 13,
       "is_primary": false,
       "precision": 1,
-      "score": "69.6960000000"
+      "score": "69.8840000000"
     },
     {
       "column_key": "DetPr",
       "hidden": false,
-      "id": 3457131,
+      "id": 3490389,
       "index": 14,
       "is_primary": false,
       "precision": 1,
-      "score": "79.6520000000"
+      "score": "79.7580000000"
     },
     {
       "column_key": "LocA",
       "hidden": false,
-      "id": 3457134,
+      "id": 3490392,
       "index": 15,
       "is_primary": false,
       "precision": 1,
-      "score": "84.2800000000"
+      "score": "84.3230000000"
     },
     {
       "column_key": "IDSW",
       "hidden": false,
-      "id": 3457140,
+      "id": 3490398,
       "index": 17,
       "is_primary": false,
       "precision": 2,
-      "score": "602.0000000000"
+      "score": "593.0000000000"
     },
     {
       "column_key": "Frag",
       "hidden": false,
-      "id": 3457143,
+      "id": 3490401,
       "index": 18,
       "is_primary": false,
       "precision": 2,
-      "score": "771.0000000000"
+      "score": "712.0000000000"
     }
   ],
-  "started_when": "2026-12-03T03:29:29.467002Z",
+  "started_when": "2026-12-07T10:32:08.417910Z",
   "status": "Finished",
-  "status_details": "scoring_hostname-worker7",
+  "status_details": "scoring_hostname-worker2",
   "task": {
     "created_by": 25871,
     "created_when": "2025-08-04T22:18:36.263139Z",
