@@ -4,10 +4,10 @@
 
 ## MOT20
 
-- HOTA **66.962**，提交 1087159（Finished，2026-12-07 18:32）
-- 提交包：`MOT20_66.962_1087159/submission/MOT20.zip`
-- 权重：`MOT20_66.962_1087159/weights/epoch_120.pt`（epoch 120，sha256 a15862dfb627a136…）
-- 配方：harm=1.0、motion_loss_weight=0.5、dropout=0.0、LR=0.0001、32520 步、warmup 271、shards 4
+- HOTA **67.017**，提交 1087415（Finished，2026-12-07 22:01）
+- 提交包：`MOT20_67.017_1087415/submission/MOT20.zip`
+- 权重：`MOT20_67.017_1087415/weights/epoch_112.pt`（epoch 112，sha256 353a272c13fa6867…）
+- 配方：harm=1.0、motion_loss_weight=0.5、dropout=0.0、LR=0.0001、30352 步、warmup 271、shards 4
 
 ## MOT17
 

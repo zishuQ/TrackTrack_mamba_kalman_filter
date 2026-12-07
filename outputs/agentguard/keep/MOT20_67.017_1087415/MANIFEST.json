@@ -1,0 +1,60 @@
+{
+  "dataset": "MOT20",
+  "experiment": "mot20_cm_e112_20261207",
+  "official_scores": {
+    "HOTA": 67.017,
+    "AssA": 69.762,
+    "DetA": 64.554,
+    "IDF1": 83.093,
+    "MOTA": 78.038,
+    "IDSW": 603.0,
+    "Frag": 706.0
+  },
+  "submission": {
+    "id": 1087415,
+    "status": "Finished",
+    "created_when": "2026-12-07T14:01:31.190194Z"
+  },
+  "weight": {
+    "file": "epoch_112.pt",
+    "epoch": 112,
+    "global_step": 30352,
+    "sha256": "353a272c13fa686732992b8e4146f546c0715c66003ba6af15f3043f29cd16e0",
+    "size_bytes": 14623679
+  },
+  "package": {
+    "file": "MOT20.zip",
+    "sha256": "7978bf45553419b24529ed1b7c3f37d9e807d6b95d486ea5d9090478aea70b99",
+    "size_bytes": 5417090
+  },
+  "recipe": {
+    "dataset": "MOT20",
+    "split": "train",
+    "sequences": 4,
+    "epochs": 112,
+    "total_steps": 30352,
+    "warmup_steps": 271,
+    "shards": 4,
+    "sequence_sampling": "sqrt-size",
+    "sequence_sampling_power": 0.5,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "dropout": 0.0,
+    "motion_harm_weight": 1.0,
+    "motion_loss_weight": 0.5,
+    "column_weight": 50.0,
+    "architecture_variant": "query_film_bilinear",
+    "appearance_proj_dim": 256
+  },
+  "init": null,
+  "source_paths": {
+    "weight": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/mot20_cm_e112_20261207/groups/appearance_row_column/checkpoints/epoch_112.pt",
+    "group": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/mot20_cm_e112_20261207/groups/appearance_row_column",
+    "submission": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/mot20_cm_e112_20261207/submissions/MOT20_submission.json",
+    "zip": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/mot20_cm_e112_20261207/submissions/MOT20.zip"
+  },
+  "note": "MOT20 current best (67.017, #1087415, 2026-12-07 22:01).",
+  "verified_copy": true
+}
