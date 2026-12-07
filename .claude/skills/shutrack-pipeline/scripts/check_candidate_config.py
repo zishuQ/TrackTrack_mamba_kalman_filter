@@ -34,6 +34,8 @@ KEYS = (
     "motion_harm_weight", "motion_loss_weight", "column_weight", "rank_weight",
     "rank_alpha", "rank_tau", "architecture_variant", "appearance_proj_dim",
     "d_model", "hce_layers",
+    "cross_modal_masking", "blocked_current_input",
+    "shared_gate", "identity_modulation", "mask_history", "motion_target",
     "appearance_fallback_mode", "appearance_fallback_target_mode",
     "appearance_fallback_weight_mode", "weight_soup",
 )
@@ -56,6 +58,12 @@ def fingerprint(config: dict) -> tuple:
     normalised.setdefault("weight_decay_mode", "all")
     normalised.setdefault("d_model", 128)
     normalised.setdefault("hce_layers", 2)
+    normalised.setdefault("cross_modal_masking", False)
+    normalised.setdefault("blocked_current_input", "none")
+    normalised.setdefault("shared_gate", False)
+    normalised.setdefault("identity_modulation", False)
+    normalised.setdefault("mask_history", False)
+    normalised.setdefault("motion_target", "continuous")
     normalised.setdefault("appearance_fallback_mode", "legacy")
     mode = normalised.get("appearance_fallback_mode", "legacy")
     target, weight = FALLBACK_MODES.get(mode, ("legacy", "unit"))
