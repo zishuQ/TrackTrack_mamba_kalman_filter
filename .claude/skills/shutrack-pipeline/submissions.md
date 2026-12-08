@@ -4,14 +4,9 @@
 范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-08）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-12-07）
+## 今日使用（UTC 2026-12-08）
 
-- #1085985 MOT17 - — recorded locally（HOTA 66.899，Finished）
-- #1087159 MOT20 - — recorded locally（HOTA 66.962，Finished）
-- #1087279 SportsMOT - — recorded locally（HOTA 76.241，Finished）
-- #1087415 MOT20 - — recorded locally（HOTA 67.017，Finished）
-- #1087494 MOT17 - — recorded locally（HOTA 67.044，Finished）
-- #1087675 SportsMOT - — recorded locally（HOTA -，Failed）
+- #1088138 MOT17 - — recorded locally（HOTA 67.519，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -123,6 +118,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1085187 | 2026-12-06 22:04 | - | recorded locally | Finished | 67.100 | 68.162 | 66.378 | 83.459 | 81.905 | 846 |
 | 1085985 | 2026-12-07 09:36 | - | recorded locally | Finished | 66.899 | 67.959 | 66.184 | 82.801 | 81.660 | 864 |
 | 1087494 | 2026-12-07 22:59 | - | recorded locally | Finished | 67.044 | 68.586 | 65.848 | 83.341 | 80.970 | 843 |
+| 1088138 | 2026-12-08 10:05 | - | recorded locally | Finished | 67.519 | 68.792 | 66.588 | 83.730 | 81.944 | 888 |
 
 ## DanceTrack（phase 24635，competition None）
 
