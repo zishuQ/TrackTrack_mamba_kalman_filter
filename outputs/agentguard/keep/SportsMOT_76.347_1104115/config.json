@@ -237,5 +237,18 @@
   "total_steps": 62400,
   "warmup_steps": 312,
   "warmup_steps_override": 312,
-  "weight_decay": 0.0001
+  "weight_decay": 0.0001,
+  "source_submission_id": 1068003,
+  "postprocess_only": true,
+  "aflink": {
+    "weights": "3. Tracker/AFLink/AFLink_epoch20.pth",
+    "thrT": [
+      0,
+      35
+    ],
+    "thrS": 100,
+    "thrP": 0.05
+  },
+  "post_n_min": 5,
+  "post_n_dti": 20
 }

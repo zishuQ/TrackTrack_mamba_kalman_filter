@@ -59,6 +59,10 @@ LABELS = {
 ACCOUNT_OVERRIDES = {1066994: 'jojo0', 1067021: 'shangqingnie', 1068003: 'jojo0', 1068301: 'shangqingnie', 1068664: 'jojo0', 1068665: 'jojo0', 1069017: 'jojo0', 1069047: 'jojo0', 1069361: 'jojo0', 1069953: 'shangqingnie', 1069954: 'shangqingnie', 1070250: 'shangqingnie', 1070802: 'jojo0', 1070817: 'shangqingnie', 1070911: 'jojo0', 1071265: 'shangqingnie', 1071481: 'jojo0', 1071744: 'shangqingnie'}
 
 
+LABELS[1104115] = 'SportsMOT #1068003 trainval90 e100, AFLink T=35'
+ACCOUNT_OVERRIDES[1104115] = 'jojo0'
+
+
 def local_records():
     records = {}
     for path in (ROOT / 'outputs/agentguard/experiments').rglob('*_submission.json'):

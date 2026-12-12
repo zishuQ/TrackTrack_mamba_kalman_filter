@@ -1,0 +1,60 @@
+{
+  "dataset": "SportsMOT",
+  "experiment": "sportsmot_aflink_t35_from1068003_20261212",
+  "official_scores": {
+    "HOTA": 76.347,
+    "AssA": 66.038,
+    "DetA": 88.344,
+    "IDF1": 77.552,
+    "MOTA": 96.61,
+    "IDSW": 1837.0,
+    "Frag": 2546.0
+  },
+  "submission": {
+    "id": 1104115,
+    "status": "Finished",
+    "created_when": "2026-12-12T12:06:06.071572Z"
+  },
+  "weight": {
+    "file": "epoch_100.pt",
+    "epoch": 100,
+    "global_step": 62400,
+    "sha256": "407e975e554dfcf15d819c2ad8b16dcd88c9c02856436d8ce9a29b2db32bf65a",
+    "size_bytes": 14629311
+  },
+  "package": {
+    "file": "SportsMOT.zip",
+    "sha256": "bad38f1f29fe882c50575ac41fb6818dd811c4f8962b3f87f55c8c4c5bd53522",
+    "size_bytes": 13077620
+  },
+  "recipe": {
+    "dataset": "SportsMOT",
+    "split": "trainval",
+    "sequences": 90,
+    "epochs": 100,
+    "total_steps": 62400,
+    "warmup_steps": 312,
+    "shards": 1,
+    "sequence_sampling": "sample-proportional",
+    "sequence_sampling_power": 1.0,
+    "batch_size": 1024,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "dropout": 0.05,
+    "motion_harm_weight": 4.0,
+    "motion_loss_weight": null,
+    "column_weight": 50.0,
+    "architecture_variant": "query_film_bilinear",
+    "appearance_proj_dim": 256
+  },
+  "init": null,
+  "source_paths": {
+    "weight": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/sportsmot_aflink_t35_from1068003_20261212/groups/appearance_row_column/checkpoints/epoch_100.pt",
+    "group": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/sportsmot_aflink_t35_from1068003_20261212/groups/appearance_row_column",
+    "submission": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/sportsmot_aflink_t35_from1068003_20261212/submissions/SportsMOT_submission.json",
+    "zip": "/home/shang/workspace/TrackTrack/outputs/agentguard/experiments/sportsmot_aflink_t35_from1068003_20261212/submissions/SportsMOT.zip"
+  },
+  "note": "SportsMOT current best (76.347, #1104115, 2026-12-12 20:06).",
+  "verified_copy": true
+}

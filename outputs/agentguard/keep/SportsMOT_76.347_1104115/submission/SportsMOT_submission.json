@@ -2,12 +2,12 @@
   "auto_run": true,
   "can_make_submissions_public": true,
   "children": [],
-  "created_when": "2026-11-25T12:20:18.912386Z",
+  "created_when": "2026-12-12T12:06:06.071572Z",
   "description": "",
   "fact_sheet_answers": null,
   "filename": "SportsMOT.zip",
   "has_children": false,
-  "id": 1068003,
+  "id": 1104115,
   "is_public": false,
   "is_soft_deleted": false,
   "is_specific_task_re_run": false,
@@ -19,67 +19,75 @@
   "participant_group_name": null,
   "phase": 21402,
   "phase_name": "Test Set of SportsMOT (Ranked by HOTA)",
-  "pk": 1068003,
+  "pk": 1104115,
   "scores": [
     {
       "column_key": "HOTA",
-      "id": 3395548,
+      "hidden": false,
+      "id": 3561324,
       "index": 0,
       "is_primary": true,
       "precision": 2,
-      "score": "76.3200000000"
+      "score": "76.3470000000"
     },
     {
       "column_key": "AssA",
-      "id": 3395550,
+      "hidden": false,
+      "id": 3561326,
       "index": 1,
       "is_primary": false,
       "precision": 2,
-      "score": "65.9900000000"
+      "score": "66.0380000000"
     },
     {
       "column_key": "DetA",
-      "id": 3395549,
+      "hidden": false,
+      "id": 3561325,
       "index": 2,
       "is_primary": false,
       "precision": 2,
-      "score": "88.3460000000"
+      "score": "88.3440000000"
     },
     {
       "column_key": "MOTA",
-      "id": 3395551,
+      "hidden": false,
+      "id": 3561327,
       "index": 3,
       "is_primary": false,
       "precision": 2,
-      "score": "96.6090000000"
+      "score": "96.6100000000"
     },
     {
       "column_key": "IDF1",
-      "id": 3395554,
+      "hidden": false,
+      "id": 3561330,
       "index": 4,
       "is_primary": false,
       "precision": 2,
-      "score": "77.4670000000"
+      "score": "77.5520000000"
     },
     {
       "column_key": "IDSW",
-      "id": 3395552,
+      "hidden": false,
+      "id": 3561328,
       "index": 5,
       "is_primary": false,
       "precision": 2,
-      "score": "1848.0000000000"
+      "score": "1837.0000000000"
     },
     {
       "column_key": "Frag",
-      "id": 3395553,
+      "hidden": false,
+      "id": 3561329,
       "index": 6,
       "is_primary": false,
       "precision": 2,
       "score": "2546.0000000000"
     }
   ],
+  "started_when": "2026-12-12T12:08:29.517929Z",
   "status": "Finished",
-  "status_details": "scoring_hostname-worker3",
+  "status_details": "scoring_hostname-worker7",
   "task": {
     "created_by": 41650,
     "created_when": "2026-01-22T15:06:16.326170Z",

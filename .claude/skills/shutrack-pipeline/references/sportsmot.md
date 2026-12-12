@@ -1,6 +1,6 @@
 # SportsMOT dataset card
 
-> Last verified: 2026-11-26. Scores/bests are authoritative in
+> Last verified: 2026-12-12. Scores/bests are authoritative in
 > `submissions.json`; this page is the recipe snapshot.
 
 **Reminder: SportsMOT test+post has one extra step vs MOT — after the tracker's
@@ -34,7 +34,8 @@ official configuration.
 
 | Run | Data | Epochs / steps | warmup | Official test |
 |---|---|---:|---:|---|
-| harm=4 trainval90 e100 (#1068003) | 90 | 100 / 62,400 | 312 (0.5%) | **76.320** (current best) |
+| harm=4 trainval90 e100, AFLink T=35 (#1104115) | 90 | 100 / 62,400 | 312 (0.5%) | **76.347** (current best) |
+| harm=4 trainval90 e100, AFLink T=20 (#1068003) | 90 | 100 / 62,400 | 312 (0.5%) | 76.320 |
 | harm=4 trainval90 e100 dropout=0 (#1069361) | 90 | 100 / 62,400 | 312 (0.5%) | 76.242 |
 | harm=4 trainval90 e150 (#1068301) | 90 | 150 / 93,600 | 468 (0.5%) | 76.164 |
 | harm=4 train45 e100 (#1067021) | 45 | 100 / 32,100 | 160 (0.5%) | 75.988 |
@@ -106,7 +107,11 @@ cd "3. Tracker"
   --output <out_dir>/<suffix>_post_aflink_post
 ```
 
-   Fixed parameters (same as submissions 1067021 / 1068003):
+   The command above uses a hard-coded time limit of 20 (submissions #1067021 and #1068003).
+   To reproduce #1104115, reuse the #1068003 checkpoint and interpolated tracks.
+   Pass `thrT=(0,35)` to the AFLink constructor for the linking step only.
+   Keep `thrS=100`, `thrP=0.05` and the linear interpolation limit of 20.
+   The original command uses
    `thrT=(0,20)`, `thrS=100`, `thrP=0.05`, weights `AFLink/AFLink_epoch20.pth`.
    Expect 150 txt files in the output dir.
 

@@ -26,8 +26,8 @@
     "dropout": 0.05,
     "warmup_steps": 312
   },
-  "official_hota": 76.32,
-  "submission_id": 1068003,
+  "official_hota": 76.347,
+  "submission_id": 1104115,
   "checkpoint": "outputs/agentguard/experiments/sportsmot_harm4_trainval90_e100_20261125/groups/appearance_row_column/checkpoints/epoch_100.pt",
   "postprocess": [
     "linear_interpolation",
@@ -37,13 +37,20 @@
     "weights": "3. Tracker/AFLink/AFLink_epoch20.pth",
     "thrT": [
       0,
-      20
+      35
     ],
     "thrS": 100,
     "thrP": 0.05
   },
   "test_sequences": 150,
   "comparison_runs": [
+    {
+      "submission_id": 1068003,
+      "epochs": 100,
+      "total_steps": 62400,
+      "aflink_thrT": [0, 20],
+      "official_hota": 76.320
+    },
     {
       "submission_id": 1068301,
       "epochs": 150,
