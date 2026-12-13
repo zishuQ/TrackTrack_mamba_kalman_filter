@@ -63,6 +63,8 @@ LABELS[1104115] = 'SportsMOT #1068003 trainval90 e100, AFLink T=35'
 ACCOUNT_OVERRIDES[1104115] = 'jojo0'
 LABELS[1104791] = 'SportsMOT #1068003 trainval90 e100, AFLink T=25'
 ACCOUNT_OVERRIDES[1104791] = 'jojo0'
+LABELS[1104920] = 'SportsMOT global shuffle + balanced batches, trainval90 e100, AFLink T=35'
+ACCOUNT_OVERRIDES[1104920] = 'shangqingnie'
 
 
 def local_records():
