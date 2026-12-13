@@ -61,6 +61,8 @@ ACCOUNT_OVERRIDES = {1066994: 'jojo0', 1067021: 'shangqingnie', 1068003: 'jojo0'
 
 LABELS[1104115] = 'SportsMOT #1068003 trainval90 e100, AFLink T=35'
 ACCOUNT_OVERRIDES[1104115] = 'jojo0'
+LABELS[1104791] = 'SportsMOT #1068003 trainval90 e100, AFLink T=25'
+ACCOUNT_OVERRIDES[1104791] = 'jojo0'
 
 
 def local_records():
