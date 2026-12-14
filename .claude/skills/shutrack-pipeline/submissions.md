@@ -1,13 +1,12 @@
-# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-13）
+# Codabench 提交台账（官方 test，2026-11-21 至 2026-12-14）
 
 每次提交出分后在此追加；`submissions.json` 为机器可读版本。
-范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-13）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
+范围：本项目 SHUTrack 期间（2026-11-21 至 2026-12-14）jojo0 / shangqingnie 两个账号在 MOT20 / MOT17 / SportsMOT / DanceTrack 的提交。
 Failed/Cancelled 的尝试也保留在册（无分数）。
 
-## 今日使用（UTC 2026-12-13）
+## 今日使用（UTC 2026-12-14）
 
-- #1104791 SportsMOT jojo0 — SportsMOT #1068003 trainval90 e100, AFLink T=25（HOTA 76.327，Finished）
-- #1104920 SportsMOT shangqingnie — SportsMOT global shuffle + balanced batches, trainval90 e100, AFLink T=35（HOTA 75.864，Finished）
+- #1110475 SportsMOT - — ByteTrack host + zero-shot SHUTrack motion gate (TrackTrack train45 controller, no retraining, linear+AFLink post)（HOTA 64.083，Finished）
 
 提交前先跑 `.claude/skills/codabench/scripts/codabench_cli.py today --phase <id>` 与 `quota` 核对当日使用与额度。
 
@@ -52,6 +51,7 @@ Failed/Cancelled 的尝试也保留在册（无分数）。
 | 1104115 | 2026-12-12 20:06 | jojo0 | SportsMOT #1068003 trainval90 e100, AFLink T=35 | Finished | 76.347 | 66.038 | 88.344 | 77.552 | 96.610 | 1837 |
 | 1104791 | 2026-12-13 10:14 | jojo0 | SportsMOT #1068003 trainval90 e100, AFLink T=25 | Finished | 76.327 | 66.003 | 88.344 | 77.524 | 96.610 | 1840 |
 | 1104920 | 2026-12-13 13:20 | shangqingnie | SportsMOT global shuffle + balanced batches, trainval90 e100, AFLink T=35 | Finished | 75.864 | 65.188 | 88.371 | 76.809 | 96.600 | 1909 |
+| 1110475 | 2026-12-14 14:59 | - | ByteTrack host + zero-shot SHUTrack motion gate (TrackTrack train45 controller, no retraining, linear+AFLink post) | Finished | 64.083 | 52.788 | 77.869 | 72.152 | 95.520 | 2975 |
 
 ## MOT20（phase 16383，competition 10050）
 

@@ -1,7 +1,7 @@
 {
   "note": "Every Codabench submission under jojo0/shangqingnie for the four tracking competitions (full history). Append new rows after each submission resolves; scores are official test scores.",
-  "updated_at": "2026-12-13 13:24",
-  "count": 99,
+  "updated_at": "2026-12-14 15:04",
+  "count": 100,
   "submissions": [
     {
       "id": 1062928,
@@ -2962,6 +2962,29 @@
       },
       "record_file": "outputs/agentguard/experiments/sportsmot_global_trainval90_20261213/submissions/SportsMOT_submission.json",
       "created_local": "2026-12-13 13:20"
+    },
+    {
+      "id": 1110475,
+      "dataset": "SportsMOT",
+      "phase": 21402,
+      "competition": 13077,
+      "task": 26486,
+      "account": null,
+      "status": "Finished",
+      "created_when": "2026-12-14T06:59:44.838528Z",
+      "experiment": "ByteTrack host + zero-shot SHUTrack motion gate (TrackTrack train45 controller, no retraining, linear+AFLink post)",
+      "filename": null,
+      "scores": {
+        "HOTA": "64.0830000000",
+        "AssA": "52.7880000000",
+        "DetA": "77.8690000000",
+        "MOTA": "95.5200000000",
+        "IDF1": "72.1520000000",
+        "IDSW": "2975.0000000000",
+        "Frag": "4601.0000000000"
+      },
+      "record_file": "outputs/agentguard/experiments/sportsmot_bytetrack_shutrack_zeroshot_20261214/submissions/SportsMOT_submission.json",
+      "created_local": "2026-12-14 14:59"
     }
   ]
 }
