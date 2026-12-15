@@ -97,9 +97,12 @@ class BilinearGate(nn.Module):
 class QueryRSC(nn.Module):
     """Generate the queries, modulate them with competition, score both gates."""
 
-    def __init__(self, *, d_model=128, competition_enabled=True):
+    def __init__(self, *, d_model=128, competition_enabled=True,
+                 shared_gate=False, identity_modulation=False):
         super().__init__()
         self.competition_enabled = bool(competition_enabled)
+        self.shared_gate = bool(shared_gate)
+        self.identity_modulation = bool(identity_modulation)
         self.base_queries = nn.ModuleList([
             nn.Sequential(nn.Linear(d_model, d_model), nn.GELU(), nn.LayerNorm(d_model))
             for _ in range(2)
@@ -117,13 +120,28 @@ class QueryRSC(nn.Module):
             self.modulations = nn.ModuleList()
         self.gate_heads = nn.ModuleList([BilinearGate(d_model) for _ in range(2)])
 
+    def _modulate(self, queries, current_competition):
+        if self.identity_modulation or self.condition_encoder is None:
+            return queries
+        condition = self.condition_encoder(current_competition.float())
+        modulated = []
+        for index, modulation in enumerate(self.modulations):
+            gamma, beta = modulation(condition).chunk(2, dim=-1)
+            modulated.append((1.0 + gamma) * queries[index] + beta)
+        return modulated
+
     def make_queries(self, current_event, current_competition):
         queries = [projection(current_event) for projection in self.base_queries]
-        if self.condition_encoder is not None:
-            condition = self.condition_encoder(current_competition.float())
-            for index, modulation in enumerate(self.modulations):
-                gamma, beta = modulation(condition).chunk(2, dim=-1)
-                queries[index] = (1.0 + gamma) * queries[index] + beta
+        queries = self._modulate(queries, current_competition)
+        return torch.stack(queries, dim=1)
+
+    def make_queries_split(self, motion_event, appearance_event, current_competition):
+        """Cross-modal ablation: each query built from its own modality only."""
+        queries = [
+            self.base_queries[0](motion_event),
+            self.base_queries[1](appearance_event),
+        ]
+        queries = self._modulate(queries, current_competition)
         return torch.stack(queries, dim=1)
 
     def forward(self, queries, history_readouts):
@@ -131,4 +149,9 @@ class QueryRSC(nn.Module):
             head(queries[:, index], history_readouts[:, index])
             for index, head in enumerate(self.gate_heads)
         ], dim=-1)
+        if self.shared_gate:
+            # One averaged gate value drives both branches; training and
+            # inference share this path because the switch lives in
+            # model_config.
+            logits = logits.mean(dim=1, keepdim=True).expand(-1, logits.shape[1])
         return {"gate_logits": logits, "gates": torch.sigmoid(logits)}

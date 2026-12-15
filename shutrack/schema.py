@@ -54,6 +54,18 @@ EVIDENCE_FIELDS = (
 )
 EVIDENCE_DIM = len(EVIDENCE_FIELDS)  # 13
 
+# The cross-modal query-masking ablation keeps only the shared metadata dims
+# (confidence, observation gap, has-detection) for the modality-matched
+# appearance query and masks every motion clue.
+EVIDENCE_METADATA_FIELDS = ("detection_confidence", "observation_gap", "has_detection")
+EVIDENCE_METADATA_INDICES = tuple(
+    EVIDENCE_FIELDS.index(field) for field in EVIDENCE_METADATA_FIELDS
+)
+EVIDENCE_MOTION_INDICES = tuple(
+    index for index in range(EVIDENCE_DIM)
+    if index not in EVIDENCE_METADATA_INDICES
+)
+
 # Competition branch: legacy 63-dim columns 15, 21, 25.
 COMPETITION_SCALAR_INDICES = (15, 21, 25)
 COMPETITION_FIELDS = (

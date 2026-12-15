@@ -321,7 +321,7 @@ class Driver:
         if code:
             raise RuntimeError("local zip validation failed")
         self.state["results"]["package"] = {
-            "zip": str(zip_path), "sha256": sha256(zip_path),
+            "zip": str(zip_path), "sha256": json.loads(package_log.read_text())["sha256"],
             "package_log": str(package_log), "validate_log": str(validate_log)}
         self.save()
         return zip_path

@@ -70,7 +70,7 @@ a new UTC day — quota resets at 00:00 UTC = 08:00 CST):
 `can_make_submission` for both accounts. Pick an account that still `can`, and
 never create a second submission for a result that already has an ID.
 
-Validation (local, before any submit):
+Record the first field of the packager’s `<zip>.sha256` in readiness records. Run local validation after packaging. Submit reuses the local validation for the same file and sequence protocol.
 
 ```bash
 .venv/bin/python tools/codabench_submit.py validate \

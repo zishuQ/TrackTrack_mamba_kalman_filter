@@ -16,9 +16,7 @@ from __future__ import annotations
 import numpy as np
 
 from shutrack.schema import (
-    COMPETITION_DIM,
     COMPETITION_SCALAR_INDICES,
-    EVIDENCE_DIM,
     EVIDENCE_SCALAR_INDICES,
     LEGACY_SCALAR_DIM,
 )
@@ -59,14 +57,11 @@ def build_evidence(
             f"normalized scalar features must have shape ({LEGACY_SCALAR_DIM},), "
             f"got {values.shape}"
         )
-    evidence = np.asarray(
+    return np.asarray(
         [values[index] for index in EVIDENCE_SCALAR_INDICES]
         + [1.0 if has_detection else 0.0],
         dtype=np.float32,
     )
-    if evidence.shape != (EVIDENCE_DIM,):
-        raise AssertionError("evidence construction produced the wrong dimension")
-    return evidence
 
 
 def build_competition(normalized_scalar63: np.ndarray) -> np.ndarray:
@@ -78,13 +73,10 @@ def build_competition(normalized_scalar63: np.ndarray) -> np.ndarray:
             f"normalized scalar features must have shape ({LEGACY_SCALAR_DIM},), "
             f"got {values.shape}"
         )
-    competition = np.asarray(
+    return np.asarray(
         [values[index] for index in COMPETITION_SCALAR_INDICES],
         dtype=np.float32,
     )
-    if competition.shape != (COMPETITION_DIM,):
-        raise AssertionError("competition construction produced the wrong dimension")
-    return competition
 
 
 def sanitize_float32(array: np.ndarray) -> np.ndarray:

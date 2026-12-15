@@ -20,8 +20,12 @@ from shutrack.schema import (
     COMPETITION_DIM,
     CONTEXT_SIZE,
     EVIDENCE_DIM,
+    EVIDENCE_MOTION_INDICES,
     HISTORY_SIZE,
 )
+
+
+QUERY_SWITCHES = ("shared_gate", "cross_modal_masking", "mask_history", "identity_modulation")
 
 
 @dataclass(frozen=True)
@@ -37,6 +41,12 @@ class ShutrackV2Config:
     competition_enabled: bool = True
     appearance_match_input: bool = False
     architecture_variant: str = MAINLINE_ARCHITECTURE_VARIANT
+
+    # Ablation switches (2026-12-06 MOT17 seven-sequence study).
+    shared_gate: bool = False          # one averaged gate value drives both branches
+    cross_modal_masking: bool = False  # each query sees only its own current modality
+    mask_history: bool = False         # hide the five real history events (null token only)
+    identity_modulation: bool = False  # competition FiLM stays at identity
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -76,6 +86,7 @@ class ShutrackV2Model(nn.Module):
         )
         self.rsc = QueryRSC(
             d_model=config.d_model, competition_enabled=config.competition_enabled,
+            shared_gate=config.shared_gate, identity_modulation=config.identity_modulation,
         )
 
     @property
@@ -140,6 +151,9 @@ class ShutrackV2Model(nn.Module):
             raise ValueError(
                 "current_has_detection must contain one flag per sample"
             )
+        if self.config.mask_history:
+            # QueryHCE always retains the null token.
+            history_mask = torch.ones_like(history_mask)
         history_appearance = self.appearance_encoder(
             history_track.reshape(-1, self.reid_dim),
             history_detection.reshape(-1, self.reid_dim),
@@ -155,10 +169,28 @@ class ShutrackV2Model(nn.Module):
         current_appearance = current_appearance.masked_fill(
             ~current_has_detection.reshape(-1, 1).bool(), 0.0,
         )
-        current_event = self.event_fusion(torch.cat([
-            self.evidence_encoder(current_evidence), current_appearance,
-        ], dim=-1))
-        queries = self.rsc.make_queries(current_event, current_competition)
+        if self.config.cross_modal_masking:
+            # Each query sees only its own current modality. The appearance
+            # query keeps the shared metadata evidence dims (confidence,
+            # observation gap, has-detection) and masks the motion clues; the
+            # motion query keeps the full evidence and masks the appearance
+            # encoding. History, competition and both gate heads are shared.
+            motion_evidence = self.evidence_encoder(current_evidence)
+            shared_evidence = current_evidence.clone()
+            shared_evidence[:, EVIDENCE_MOTION_INDICES] = 0.0
+            shared_evidence = self.evidence_encoder(shared_evidence)
+            motion_event = self.event_fusion(torch.cat(
+                [motion_evidence, torch.zeros_like(current_appearance)], dim=-1))
+            appearance_event = self.event_fusion(torch.cat(
+                [shared_evidence, current_appearance], dim=-1))
+            queries = self.rsc.make_queries_split(
+                motion_event, appearance_event, current_competition,
+            )
+        else:
+            current_event = self.event_fusion(torch.cat([
+                self.evidence_encoder(current_evidence), current_appearance,
+            ], dim=-1))
+            queries = self.rsc.make_queries(current_event, current_competition)
         readouts = self.hce(history_events, history_mask, queries, history_reset)
         return self.rsc(queries, readouts)
 

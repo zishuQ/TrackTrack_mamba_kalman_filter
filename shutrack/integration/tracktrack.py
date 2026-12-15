@@ -17,6 +17,24 @@ from shutrack.data.evidence import EventEvidence
 from shutrack.runtime.adapter import ShutrackRuntime
 
 
+_EVENT_CSV = None
+
+
+def configure_event_csv(path: Optional[str]) -> None:
+    global _EVENT_CSV
+    if _EVENT_CSV is not None:
+        _EVENT_CSV.close()
+        _EVENT_CSV = None
+    if path:
+        _EVENT_CSV = open(path, "w", encoding="utf-8", newline="")
+        _EVENT_CSV.write(
+            "frame,track_id,det_index,det_score,motion_gate,appearance_gate,"
+            "prior_x1,prior_y1,prior_x2,prior_y2,"
+            "full_x1,full_y1,full_x2,full_y2,"
+            "learned_x1,learned_y1,learned_x2,learned_y2\n"
+        )
+
+
 @dataclass(frozen=True)
 class ShutrackGateDecision:
     motion_gate: float
@@ -266,12 +284,24 @@ class ShutrackTrackerAdapter:
         detection: Any,
         gate_decision: ShutrackGateDecision,
     ) -> None:
+        if _EVENT_CSV is not None:
+            prior = track.x1y1x2y2.copy()
         track.update_with_gates(
             self.frame_id,
             detection,
             gate_decision.motion_gate,
             gate_decision.appearance_gate,
         )
+        if _EVENT_CSV is not None:
+            # Track.box holds the actual writeback box. The KF posterior can differ.
+            boxes = (prior, detection.x1y1x2y2, track.box)
+            coordinates = ",".join(f"{value:.2f}" for box in boxes for value in box)
+            index = int(getattr(detection, "frame_detection_index", -1))
+            _EVENT_CSV.write(
+                f"{self.frame_id},{int(track.track_id)},{index},{detection.score:.6f},"
+                f"{gate_decision.motion_gate:.6f},{gate_decision.appearance_gate:.6f},"
+                f"{coordinates}\n"
+            )
         self.runtime.stats.record_gate_update()
 
     def record_event(

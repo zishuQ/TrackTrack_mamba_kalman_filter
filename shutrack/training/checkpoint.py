@@ -7,6 +7,7 @@ IWG / RG-CMA checkpoints: the new architecture must be retrained.
 from __future__ import annotations
 
 import os
+from functools import lru_cache
 import random
 from pathlib import Path
 from typing import Any, Mapping
@@ -14,7 +15,7 @@ from typing import Any, Mapping
 import numpy as np
 import torch
 
-from shutrack.models.shutrack import ShutrackV2Config, ShutrackV2Model
+from shutrack.models.shutrack import QUERY_SWITCHES, ShutrackV2Config, ShutrackV2Model
 from shutrack.training.defaults import MAINLINE_ARCHITECTURE_VARIANT
 from shutrack.schema import (
     ARCHITECTURE_NAME,
@@ -67,6 +68,16 @@ def _git_value(arguments: list[str], default: str) -> str:
     return default
 
 
+@lru_cache(maxsize=None)
+def _git_provenance(workdir: str) -> dict[str, str]:
+    return {
+        "training_commit": _git_value(["git", "-C", workdir, "rev-parse", "HEAD"], "unknown"),
+        "training_git_status": _git_value(
+            ["git", "-C", workdir, "status", "--porcelain"], "unavailable"
+        ),
+    }
+
+
 def cpu_state_dict(model: torch.nn.Module) -> dict[str, torch.Tensor]:
     return {
         key: value.detach().to("cpu", copy=True)
@@ -75,13 +86,13 @@ def cpu_state_dict(model: torch.nn.Module) -> dict[str, torch.Tensor]:
 
 
 def load_init_weights(model: ShutrackV2Model, source_model: ShutrackV2Model) -> None:
-    """Strictly copy parameters, allowing a training-time dropout override."""
+    """Strictly copy parameters, allowing dropout and parameter-free query overrides."""
     source_config = source_model.config.as_dict()
     target_config = model.config.as_dict()
     differences = {
         key: (source_config[key], target_config[key])
         for key in source_config
-        if key != "dropout" and source_config[key] != target_config[key]
+        if key not in ("dropout", *QUERY_SWITCHES) and source_config[key] != target_config[key]
     }
     if differences:
         raise ValueError(f"Initialization checkpoint model_config mismatch: {differences}")
@@ -101,6 +112,7 @@ def model_from_config(model_config: Mapping[str, Any]) -> ShutrackV2Model:
         "competition_enabled",
         "appearance_match_input",
         "architecture_variant",
+        *QUERY_SWITCHES,
     }
     unknown = sorted(set(model_config).difference(allowed))
     if unknown:
@@ -231,10 +243,7 @@ def build_checkpoint_payload(
         "dataset": dict(dataset_descriptor),
         "normalization_mean": list(map(float, normalization_mean)),
         "normalization_std": list(map(float, normalization_std)),
-        "training_commit": _git_value(["git", "rev-parse", "HEAD"], "unknown"),
-        "training_git_status": _git_value(
-            ["git", "status", "--porcelain"], "unavailable"
-        ),
+        **_git_provenance(os.getcwd()),
     }
     if include_optimizer:
         if optimizer is None:

@@ -89,3 +89,18 @@ def test_query_film_model_creates_dropout_modules_when_enabled():
              if isinstance(module, torch.nn.Dropout) and module.p > 0]
     assert drops
     assert all(abs(probability - 0.05) < 1e-9 for _, probability in drops)
+
+
+@pytest.mark.parametrize("option, value", [("--warmup-steps", "-2"), ("--snapshot-every", "0"),
+                                            ("--snapshot-every", "-1")])
+def test_invalid_training_option_fails_before_dataset_access(tmp_path, option, value):
+    args = _bare_args("--from-scratch", "--data-root", str(tmp_path / "missing"), option, value)
+    with pytest.raises(ValueError, match=option):
+        trainer.train(args.group, args)
+
+
+def test_warmup_must_fit_the_effective_schedule():
+    with pytest.raises(ValueError, match="total_steps"):
+        trainer.scheduler_lambda(3, 4)
+    assert trainer.scheduler_lambda(3, 0)(0) == 1.0
+    assert trainer.scheduler_lambda(3, 3)(0) == pytest.approx(1 / 3)

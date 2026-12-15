@@ -175,6 +175,7 @@ def gate_loss(
 __all__ = [
     "gate_loss",
     "motion_box_diou_loss",
+    "motion_endpoint_bce_loss",
     "appearance_soft_loss",
     "appearance_rank_loss",
     "motion_speed_l1_loss",
@@ -286,6 +287,75 @@ def motion_box_diou_loss(
             "loss": weighted_loss * float(weight),
             "diou_loss": weighted_loss.detach(),
             "unweighted_diou_loss": loss.detach(),
+            "harm_fraction": (harmful.float().sum() / denominator).detach(),
+            "harm_weight_share": (
+                (effective_weights * harmful.float()).sum() / effective_sum
+            ).detach(),
+        })
+    return components["loss"], components
+
+
+def motion_endpoint_bce_loss(
+    outputs: Mapping[str, torch.Tensor],
+    batch: Mapping[str, torch.Tensor],
+    *,
+    weight: float = 1.0,
+    harm_weight: float = 1.0,
+) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+    """Supervise the motion gate with endpoint-comparison labels only.
+
+    The label is 1 when the g=1 endpoint has strictly higher GT DIoU than the
+    g=0 endpoint on the same identity's t+1 GT box, 0 for the reverse, and 0.5
+    within a 1e-6 tie. The loss is BCE + 0.1*MSE on the gate sigmoid with the
+    same motion-valid mask, event weights and harm override (tolerance 1e-6)
+    as the continuous DIoU row, so only the supervision target changes.
+    """
+    harm_weight = float(harm_weight)
+    if not math.isfinite(harm_weight) or harm_weight <= 0.0:
+        raise ValueError("harm_weight must be finite and positive")
+    logits = outputs["gate_logits"].float()[:, 0]
+    box0 = batch["pred_box_g0"].float()
+    box1 = batch["pred_box_g1"].float()
+    target = batch["gt_box_t1"].float()
+    valid = batch["motion_gt_valid"].bool()
+    if not (box0.shape == box1.shape == target.shape == (logits.shape[0], 4)):
+        raise ValueError(
+            "motion boxes and GT must be (N, 4), got "
+            f"{tuple(box0.shape)}, {tuple(box1.shape)}, {tuple(target.shape)}"
+        )
+    with torch.no_grad():
+        loss0 = 1.0 - _diou_xyxy(box0, target)
+        loss1 = 1.0 - _diou_xyxy(box1, target)
+        better_full = loss1 < loss0 - 1e-6
+        better_hold = loss1 > loss0 + 1e-6
+        label = torch.full_like(loss0, 0.5)
+        label = torch.where(better_full, torch.ones_like(label), label)
+        label = torch.where(better_hold, torch.zeros_like(label), label)
+    bce = F.binary_cross_entropy_with_logits(logits, label, reduction="none")
+    mse = (torch.sigmoid(logits) - label).square()
+    elementwise = bce + 0.1 * mse
+    mask = valid.float()
+    denominator = mask.sum().clamp_min(1.0)
+    loss = (elementwise * mask).sum() / denominator
+    components = {
+        "loss": loss * float(weight),
+        "endpoint_bce": loss.detach(),
+        "label_mean": ((label * mask).sum() / denominator).detach(),
+        "valid_ratio": mask.mean().detach(),
+    }
+    if harm_weight != 1.0:
+        with torch.no_grad():
+            harmful = valid & better_hold
+            effective_weights = torch.where(
+                harmful, torch.full_like(mask, harm_weight), mask
+            )
+            effective_sum = effective_weights.sum()
+            effective_sum = torch.where(effective_sum > 0, effective_sum, 1.0)
+        weighted_loss = (elementwise * effective_weights).sum() / effective_sum
+        components.update({
+            "loss": weighted_loss * float(weight),
+            "endpoint_bce": weighted_loss.detach(),
+            "unweighted_endpoint_loss": loss.detach(),
             "harm_fraction": (harmful.float().sum() / denominator).detach(),
             "harm_weight_share": (
                 (effective_weights * harmful.float()).sum() / effective_sum

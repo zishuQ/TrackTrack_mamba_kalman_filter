@@ -218,7 +218,7 @@ class Driver:
             code = subprocess.call(validate, stdout=handle, stderr=subprocess.STDOUT)
         if code:
             raise RuntimeError(f"{name}: local validation failed")
-        result = {"zip": str(zip_path), "sha256": sha256(zip_path),
+        result = {"zip": str(zip_path), "sha256": json.loads(package_log.read_text())["sha256"],
                   "package_log": str(package_log), "validate_log": str(validate_log)}
         self.state["results"].setdefault(name, {})["package"] = result
         self.save()

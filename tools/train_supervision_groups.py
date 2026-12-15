@@ -47,7 +47,7 @@ for path in (
         sys.path.insert(0, path)
 
 from agentguard.data.detection_cache import SequenceDetectionCache
-from shutrack.models.shutrack import ShutrackV2Config, ShutrackV2Model
+from shutrack.models.shutrack import QUERY_SWITCHES, ShutrackV2Config, ShutrackV2Model
 from shutrack.training.checkpoint import (
     build_checkpoint_payload,
     load_init_weights,
@@ -60,6 +60,7 @@ from shutrack.training.loss import (
     appearance_soft_loss,
     gate_loss,
     motion_box_diou_loss,
+    motion_endpoint_bce_loss,
     motion_speed4_l1_loss,
     motion_speed_l1_loss,
 )
@@ -72,10 +73,11 @@ from shutrack.training.feature_staging import (
     aligned_stage_chunk_samples, feature_chunks, release_sequence_pages, staged_sequence_rows,
 )
 from paired_training_input import fit_input_statistics, official_sequences
+from shutrack_data_paths import FORMAL_REPLAY_PATHS, same_replay_sequences
 from shutrack.schema import EVIDENCE_SCALAR_INDICES, COMPETITION_SCALAR_INDICES
 
 ROOT = MAIN / "outputs/agentguard/experiments/shutrack_a_supervision_trainval_20261118"
-DATA = ROOT / "data"
+DATA = MAIN / FORMAL_REPLAY_PATHS["SportsMOT"]
 CACHE = MAIN / "outputs/agentguard/detection_cache"
 SHARDS = 4
 CYCLES = 10
@@ -442,11 +444,12 @@ def to_device(batch: dict, device: torch.device) -> dict:
 
 
 def scheduler_lambda(total_steps: int, warmup_steps: int):
-    total_steps = max(1, total_steps)
-    warmup_steps = max(0, min(warmup_steps, total_steps))
+    if total_steps < 1 or not 0 <= warmup_steps <= total_steps:
+        raise ValueError(f"warmup steps ({warmup_steps}) must be in [0, total_steps={total_steps}] with a positive schedule")
+
     def multiplier(step: int) -> float:
         if step < warmup_steps:
-            return float(step + 1) / float(max(1, warmup_steps))
+            return float(step + 1) / float(warmup_steps)
         if total_steps <= warmup_steps:
             return 1.0
         progress = float(step - warmup_steps) / float(total_steps - warmup_steps)
@@ -752,23 +755,44 @@ def resolve_dropout(args, init_config: dict | None = None) -> float:
 
 
 def resolve_stage_chunk_samples(args, batch_size: int) -> int | None:
-    requested = getattr(args, "stage_chunk_samples", None)
+    requested = args.stage_chunk_samples
     if requested is None:
-        if (args.dataset == "MOT20" and getattr(args, "shards", SHARDS) == 4
-                and getattr(args, "sequence_sampling", "sample-proportional") == "sqrt-size"):
+        if (args.dataset == "MOT20" and args.shards == 4
+                and args.sequence_sampling == "sqrt-size"):
             return None  # Stage the current sequence's selected rows once per shard.
         requested = MAINLINE_STAGE_CHUNK_SAMPLES
     return aligned_stage_chunk_samples(int(requested), batch_size)
 
 
 def train(group: str, args) -> None:
-    if not args.from_scratch and not args.init:
+    # Archived experiment drivers pass partial namespaces. Fill missing CLI fields once.
+    args = build_parser().parse_args(["--group", group], namespace=args)
+    if args.snapshot_every < 1:
+        raise ValueError("--snapshot-every must be positive")
+    if args.warmup_steps < -1:
+        raise ValueError("--warmup-steps must be -1 (automatic) or nonnegative")
+    if not args.resume and not args.from_scratch and not args.init:
         raise SystemExit("Specify --from-scratch or --init CHECKPOINT for the training recipe")
     architecture_variant, appearance_proj_dim = resolve_model_options(args)
-    motion_harm_weight = float(getattr(args, "motion_harm_weight", 1.0))
+    motion_harm_weight = float(args.motion_harm_weight)
+    motion_loss_weight = float(args.motion_loss_weight)
+    if not math.isfinite(motion_loss_weight) or motion_loss_weight < 0:
+        raise ValueError("--motion-loss-weight must be finite and nonnegative")
+    if motion_loss_weight != 1.0 and group in ("control", "appearance_score"):
+        raise ValueError("--motion-loss-weight requires a separate motion loss")
+    motion_target = args.motion_target
+    if motion_target not in ("continuous", "endpoint"):
+        raise ValueError(f"unknown --motion-target: {motion_target!r}")
+    if motion_target == "endpoint" and group not in ("appearance_rank", "appearance_row_column"):
+        raise ValueError("--motion-target endpoint requires appearance_rank or appearance_row_column")
+    motion_objective = motion_endpoint_bce_loss if motion_target == "endpoint" else motion_box_diou_loss
+    query_switches = {key: getattr(args, key) for key in QUERY_SWITCHES}
     run_started = time.time()
     dataset = args.dataset
-    data_root = Path(args.data_root)
+    if args.data_root is None and dataset not in FORMAL_REPLAY_PATHS:
+        raise SystemExit(f"Specify --data-root for {dataset}")
+    data_root = (Path(args.data_root) if args.data_root is not None
+                 else MAIN / FORMAL_REPLAY_PATHS[dataset])
     groups_root = Path(args.groups_root)
     group_dir = groups_root / group
     checkpoint_dir = group_dir / "checkpoints"
@@ -778,6 +802,19 @@ def train(group: str, args) -> None:
     log_path = group_dir / "training.log"
     if last_path.exists() and not args.resume:
         raise SystemExit(f"{last_path} exists; pass --resume or use a new group dir")
+
+    if args.resume:
+        model, payload = load_shutrack_checkpoint(last_path, map_location="cpu")
+        previous_config = dict(payload["training_config"])
+        for key, requested in query_switches.items():
+            if getattr(model.config, key) != requested:
+                raise ValueError(f"Resume model differs in: {key}")
+        if args.from_scratch and not previous_config["from_scratch"]:
+            raise ValueError("--from-scratch conflicts with the saved initialization")
+        args.from_scratch = previous_config["from_scratch"]
+        args.init = previous_config.get("init")
+        if args.split is None:
+            args.split = previous_config["split"]
 
     sequence_dirs = sorted(
         path.name for path in data_root.iterdir() if (path / "samples.npz").is_file()
@@ -835,15 +872,13 @@ def train(group: str, args) -> None:
         raise SystemExit("no generated sequences")
     # Allow max_epochs to override EPOCHS for long training runs.
     epochs_total = args.max_epochs if args.max_epochs > 0 else EPOCHS
-    shards = int(getattr(args, "shards", SHARDS))
-    sequence_sampling = str(
-        getattr(args, "sequence_sampling", "sample-proportional")
-    )
+    shards = int(args.shards)
+    sequence_sampling = str(args.sequence_sampling)
     if shards < 1:
         raise ValueError("--shards must be positive")
     if sequence_sampling not in ("sample-proportional", "sqrt-size"):
         raise ValueError(f"Unknown sequence sampling: {sequence_sampling}")
-    if epochs_total % shards and not getattr(args, "allow_partial_cycles", False):
+    if epochs_total % shards and not args.allow_partial_cycles:
         raise ValueError(
             f"--max-epochs ({epochs_total}) must be divisible by --shards ({shards})"
         )
@@ -876,16 +911,26 @@ def train(group: str, args) -> None:
         datasets, batch_size, epochs_total, shards, sequence_sampling, sampling_power
     )
     total_steps = int(sum(epoch_steps))
-    warmup_override = int(getattr(args, "warmup_steps", -1))
-    warmup_steps = int(epoch_steps[0]) if warmup_override < 0 else warmup_override
-    warmup_steps = max(0, min(warmup_steps, total_steps))
+    warmup_override = int(args.warmup_steps)
+    warmup_steps = int(epoch_steps[0]) if warmup_override == -1 else warmup_override
+    schedule = scheduler_lambda(total_steps, warmup_steps)
     stage_chunk_samples = resolve_stage_chunk_samples(args, batch_size)
 
     full_write = bool(
         protocols and json.loads(next(iter(protocols))).get("full_write")
     )
-    dropout = getattr(args, "dropout", None)
-    if args.from_scratch:
+    dropout = args.dropout
+    if args.resume:
+        dropout = resolve_dropout(args, model.config.as_dict())
+        if (model.config.architecture_variant != architecture_variant
+                or model.config.appearance_proj_dim != appearance_proj_dim
+                or model.config.dropout != dropout):
+            raise ValueError("Resume model architecture, projection width or dropout differs from checkpoint")
+        init_mode = previous_config["init_mode"]
+        normalization_source = previous_config["normalization_source"]
+        norm_mean = np.asarray(payload["normalization_mean"], dtype=np.float64)
+        norm_std = np.asarray(payload["normalization_std"], dtype=np.float64)
+    elif args.from_scratch:
         dropout = 0.0 if dropout is None else float(dropout)
         _seed_everything(int(args.seed))
         dims = {seq.event_track.shape[1] for seq in datasets.values()}
@@ -897,11 +942,10 @@ def train(group: str, args) -> None:
                 appearance_proj_dim=appearance_proj_dim,
                 architecture_variant=architecture_variant,
                 dropout=dropout,
+                **query_switches,
             )
         )
         norm_mean, norm_std = fit_input_statistics(datasets)
-        for data in datasets.values():
-            data.input_statistics = (norm_mean, norm_std)
         init_mode = "scratch"
         normalization_source = "fit_target"
     else:
@@ -917,15 +961,17 @@ def train(group: str, args) -> None:
                 f"Init checkpoint appearance_proj_dim={init_proj} does not match "
                 f"--appearance-proj-dim={appearance_proj_dim}"
             )
-        model = ShutrackV2Model(ShutrackV2Config(**{**init_config, "dropout": dropout}))
+        model = ShutrackV2Model(ShutrackV2Config(**{
+            **init_config,
+            "dropout": dropout,
+            **query_switches,
+        }))
         load_init_weights(model, init_model)
         if full_write:
             # Weights-only initialization on a full-write replay: the source
             # checkpoint's scalar statistics belong to a different dataset, so
             # refit them on this target replay and use them at inference.
             norm_mean, norm_std = fit_input_statistics(datasets)
-            for data in datasets.values():
-                data.input_statistics = (norm_mean, norm_std)
             init_mode = "weights_only_refit"
             normalization_source = "fit_target"
         else:
@@ -933,6 +979,9 @@ def train(group: str, args) -> None:
             norm_std = init_checkpoint["normalization_std"]
             init_mode = "weights_only"
             normalization_source = "checkpoint"
+    if normalization_source == "fit_target":
+        for data in datasets.values():
+            data.input_statistics = (norm_mean, norm_std)
     device = torch.device(args.device)
     model.to(device)
     model.train()
@@ -940,15 +989,11 @@ def train(group: str, args) -> None:
         model.parameters(), lr=args.lr, weight_decay=args.weight_decay
     )
     scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer, scheduler_lambda(total_steps, warmup_steps)
+        optimizer, schedule
     )
     start_epoch = 0
     global_step = 0
     if args.resume:
-        payload = torch.load(last_path, map_location="cpu", weights_only=False)
-        if (payload.get("model_config") or {}).get("architecture_variant") != architecture_variant:
-            raise ValueError("Resume checkpoint architecture_variant does not match the requested model")
-        model.load_state_dict(payload["model_state_dict"], strict=True)
         optimizer.load_state_dict(payload["optimizer_state_dict"])
         if payload.get("scheduler_state_dict"):
             scheduler.load_state_dict(payload["scheduler_state_dict"])
@@ -1007,6 +1052,9 @@ def train(group: str, args) -> None:
         "architecture_variant": architecture_variant,
         "rank_weight": args.rank_weight,
         "motion_harm_weight": motion_harm_weight,
+        "motion_loss_weight": motion_loss_weight,
+        "motion_target": motion_target,
+        **query_switches,
         "speed_weight": args.speed_weight,
         "size_weight": args.size_weight,
         "gap3_weight": args.gap3_weight,
@@ -1016,12 +1064,15 @@ def train(group: str, args) -> None:
         "stage_chunk_samples": stage_chunk_samples,
         "loading_mode": "stage",
         "warmup_steps_override": warmup_override,
-        "grad_norm_every": int(getattr(args, "grad_norm_every", 0)),
+        "grad_norm_every": int(args.grad_norm_every),
     }
     if args.resume:
-        previous_config = dict(payload.get("training_config") or {})
         previous_config.setdefault("column_hinge", False)
         previous_config.setdefault("motion_harm_weight", 1.0)
+        previous_config.setdefault("motion_loss_weight", 1.0)
+        previous_config.setdefault("motion_target", "continuous")
+        for key in QUERY_SWITCHES:
+            previous_config.setdefault(key, False)
         previous_config.setdefault("appearance_proj_dim", 64)
         previous_sampling = previous_config.get(
             "sequence_sampling", "sample-proportional"
@@ -1034,24 +1085,17 @@ def train(group: str, args) -> None:
             "sampling_replacement", previous_sampling == "sqrt-size"
         )
         previous_config.setdefault("dropout", 0.0)
-        previous_config.setdefault("warmup_steps_override", -1)
-        previous_config.setdefault("grad_norm_every", 0)
         previous_config.setdefault("sequence_counts", config["sequence_counts"])
-        # Older checkpoints may record loader options that do not affect optimization.
-        loader_keys = ("preload_features", "stage_features", "stage_chunk_samples",
-                       "loading_mode")
-        current_compare = {key: value for key, value in config.items()
-                           if key not in loader_keys}
-        previous_compare = {key: value for key, value in previous_config.items()
-                            if key not in loader_keys}
-        if previous_compare != current_compare:
-            raise ValueError("Resume config does not match the original run")
-        payload_proj = int((payload.get("model_config") or {}).get("appearance_proj_dim", 64))
-        if payload_proj != appearance_proj_dim:
-            raise ValueError(
-                f"Resume checkpoint appearance_proj_dim={payload_proj} does not match "
-                f"--appearance-proj-dim={appearance_proj_dim}"
-            )
+        previous_root = Path(previous_config["data_root"])
+        if previous_root != data_root and not same_replay_sequences(previous_root, data_root, sequence_dirs):
+            raise ValueError("Resume data_root selects different replay shards")
+        # Compare the effective recipe. New supervision fields participate by default.
+        operational = {"preload_features", "stage_features", "stage_chunk_samples", "loading_mode",
+                       "snapshot_every", "grad_norm_every", "warmup_steps_override", "init", "data_root"}
+        differences = sorted(key for key in (previous_config.keys() | config.keys()) - operational
+                             if key not in previous_config or key not in config or previous_config[key] != config[key])
+        if differences:
+            raise ValueError(f"Resume config differs in: {', '.join(differences)}")
     (group_dir / "config.json").write_text(json.dumps(config, indent=2, sort_keys=True) + "\n")
     log_handle = log_path.open("a" if args.resume else "w")
     metrics_handle = metrics_path.open("a" if args.resume else "w")
@@ -1071,24 +1115,28 @@ def train(group: str, args) -> None:
         (name, float(module.p)) for name, module in model.named_modules()
         if isinstance(module, torch.nn.Dropout) and module.p > 0
     ]
-    parameter_digest = hashlib.sha256()
-    for parameter_name, parameter in sorted(model.named_parameters()):
-        parameter_digest.update(parameter_name.encode("utf-8"))
-        parameter_digest.update(parameter.detach().cpu().contiguous().numpy().tobytes())
+    if args.resume:
+        parameter_origin = {"resumed_from_step": global_step}
+    else:
+        parameter_digest = hashlib.sha256()
+        for parameter_name, parameter in sorted(model.named_parameters()):
+            parameter_digest.update(parameter_name.encode("utf-8"))
+            parameter_digest.update(parameter.detach().cpu().contiguous().numpy().tobytes())
+        parameter_origin = {"initial_parameter_sha256": parameter_digest.hexdigest()}
     log("verification: " + json.dumps({
         "model_param_numel": model_param_numel,
         "optimizer_param_numel": optimizer_param_numel,
         "dropout_modules": dropout_modules,
         "model_training": model.training,
         "model_config": model.config.as_dict(),
-        "initial_parameter_sha256": parameter_digest.hexdigest(),
+        **parameter_origin,
     }, sort_keys=True))
-    if getattr(args, "legacy_loader_flags", False):
+    if args.legacy_loader_flags:
         log("Legacy loader flags use sequence staging.")
 
-    prefetch = int(getattr(args, "prefetch", 1))
-    pin_memory = device.type == "cuda" and not getattr(args, "no_pin_memory", False)
-    compact_reid = not getattr(args, "no_compact_reid", False)
+    prefetch = int(args.prefetch)
+    pin_memory = device.type == "cuda" and not args.no_pin_memory
+    compact_reid = not args.no_compact_reid
     # MOT20’s feature pool competes with the Windows host for physical memory.
     discard_staged_file_cache = dataset == "MOT20"
     for data in datasets.values():
@@ -1111,7 +1159,7 @@ def train(group: str, args) -> None:
                                   "discard_staged_file_cache": discard_staged_file_cache,
                                   "feature_working_set_gib": feature_bytes / 2**30}))
     seed_rng = np.random.RandomState(int(args.seed))
-    grad_norm_every = int(getattr(args, "grad_norm_every", 0))
+    grad_norm_every = int(args.grad_norm_every)
     for epoch in range(start_epoch + 1, epochs_total + 1):
         epoch_started = time.time()
         probe: dict[str, float] = {}
@@ -1172,11 +1220,12 @@ def train(group: str, args) -> None:
                             outputs = model(**model_inputs(batch))
                             extra: dict[str, torch.Tensor | float] = {}
                             if group in ("appearance_rank", "appearance_row_column"):
-                                motion_loss, motion_components = motion_box_diou_loss(
+                                motion_loss, motion_components = motion_objective(
                                     outputs, batch, harm_weight=motion_harm_weight
                                 )
                                 if motion_harm_weight != 1.0:
-                                    extra["motion_unweighted_diou"] = motion_components["unweighted_diou_loss"]
+                                    kind = "endpoint" if motion_target == "endpoint" else "diou"
+                                    extra[f"motion_unweighted_{kind}"] = motion_components[f"unweighted_{kind}_loss"]
                                     extra["motion_harm_fraction"] = motion_components["harm_fraction"]
                                     extra["motion_harm_weight_share"] = motion_components["harm_weight_share"]
                                 appearance_loss, appearance_components = appearance_rank_loss(
@@ -1197,7 +1246,7 @@ def train(group: str, args) -> None:
                                     accumulator.add("column_active", column_components["active"])
                                     appearance_loss = appearance_loss + args.column_weight * column
                                     extra["column_loss"] = column.detach()
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 first_batch = totals["batches"] == 0
                                 if (first_batch and grad_norm_every > 0
                                         and (epoch == 1 or epoch % grad_norm_every == 0)):
@@ -1234,7 +1283,7 @@ def train(group: str, args) -> None:
                                     tau=args.rank_tau,
                                     rank_weight=args.rank_weight,
                                 )
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_center_l1"] = speed_components["speed_center_l1"]
                                 extra["speed_size_l1"] = speed_components["speed_size_l1"]
                                 extra["rank_mean"] = appearance_components["rank_mean"]
@@ -1246,7 +1295,7 @@ def train(group: str, args) -> None:
                                 )
                                 motion_loss = box_loss + speed_loss
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_l1"] = speed_components["speed_l1"]
                             elif group == "motion_diou_speed4":
                                 box_loss, motion_components = motion_box_diou_loss(outputs, batch)
@@ -1258,7 +1307,7 @@ def train(group: str, args) -> None:
                                 )
                                 motion_loss = box_loss + speed_loss
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                                 extra["speed_center_l1"] = speed_components["speed_center_l1"]
                                 extra["speed_size_l1"] = speed_components["speed_size_l1"]
                             elif group in ("motion_diou", "motion_diou_appearance_score", "motion_gap3"):
@@ -1271,7 +1320,7 @@ def train(group: str, args) -> None:
                                     motion_loss = motion_loss + args.gap3_weight * extra_loss
                                     extra["gap3_loss"] = extra_loss.detach()
                                 appearance_loss, appearance_components = appearance_soft_loss(outputs, batch)
-                                loss = motion_loss + appearance_loss
+                                loss = motion_loss_weight * motion_loss + appearance_loss
                             else:
                                 loss, components = gate_loss(outputs, batch)
                                 motion_loss = loss
@@ -1322,7 +1371,7 @@ def train(group: str, args) -> None:
             totals[name] = sums.get(name, 0.0)
         for name in ("rank_mean", "fallback_mean", "speed_l1", "speed_center_l1",
                      "speed_size_l1", "gap3_loss", "column_loss",
-                     "motion_unweighted_diou", "motion_harm_fraction", "motion_harm_weight_share"):
+                     "motion_unweighted_diou", "motion_unweighted_endpoint", "motion_harm_fraction", "motion_harm_weight_share"):
             if name in sums:
                 totals[name] = sums[name]
         gate_sum = sums.get("motion_gate", 0.0)
@@ -1371,7 +1420,7 @@ def train(group: str, args) -> None:
             "speed_size_l1",
             "gap3_loss",
             "column_loss",
-            "motion_unweighted_diou",
+            "motion_unweighted_diou", "motion_unweighted_endpoint",
             "motion_harm_fraction",
             "motion_harm_weight_share",
         ):
@@ -1406,8 +1455,7 @@ def train(group: str, args) -> None:
             include_optimizer=True,
         )
         save_checkpoint_atomic(last_path, payload)
-        snapshot_every = max(1, int(args.snapshot_every))
-        if epoch % snapshot_every == 0 or epoch == epochs_total:
+        if epoch % args.snapshot_every == 0 or epoch == epochs_total:
             save_checkpoint_atomic(checkpoint_dir / f"epoch_{epoch:03d}.pt", payload)
             log(f"saved epoch_{epoch:03d}.pt at step {global_step}")
     log_handle.close()
@@ -1487,7 +1535,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Explicit training sequence list (must match the generated shards exactly).",
     )
     parser.add_argument("--max-epochs", type=int, default=0)
-    parser.add_argument("--data-root", default=str(DATA))
+    parser.add_argument("--data-root", help="Override the formal replay directory for the selected dataset.")
     parser.add_argument("--groups-root", default=str(ROOT / "groups"))
     parser.add_argument("--rank-tau", type=float, default=0.1)
     parser.add_argument("--rank-alpha", type=float, default=0.95)
@@ -1506,6 +1554,27 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--motion-harm-weight", type=float, default=1.0,
                         help="Positive loss weight for GT-harmful motion events in B/D training. "
                              "Below 1.0 downweights them, above 1.0 upweights them.")
+    parser.add_argument("--motion-loss-weight", type=float, default=1.0,
+                        help="Weight on the separate motion loss; total = weight * motion + appearance. "
+                             "1.0 reproduces the original unweighted sum.")
+    parser.add_argument("--motion-target", choices=("continuous", "endpoint"),
+                        default="continuous",
+                        help="Motion gate supervision: 'continuous' regresses the "
+                             "interpolated next-frame box DIoU; 'endpoint' classifies "
+                             "which of the two endpoints has the better GT DIoU "
+                             "(0/1 labels, 0.5 on a 1e-6 tie).")
+    parser.add_argument("--shared-gate", action="store_true",
+                        help="Ablation: average the two gate logits and use the single "
+                             "sigmoid value for both branches (training and inference).")
+    parser.add_argument("--cross-modal-masking", action="store_true",
+                        help="Ablation: build each query from its own current modality "
+                             "only; the appearance query keeps the shared metadata "
+                             "evidence dims and masks the motion clues.")
+    parser.add_argument("--mask-history", action="store_true",
+                        help="Ablation: hide all five real history events and keep only "
+                             "the null token in the HCE memory.")
+    parser.add_argument("--identity-modulation", action="store_true",
+                        help="Ablation: keep the competition FiLM at the identity map.")
     parser.add_argument("--dropout", type=float, default=None,
                         help="Dropout inside the query HCE stack (query_film_bilinear); "
                              "default 0.0 from scratch, or the init checkpoint's value.")

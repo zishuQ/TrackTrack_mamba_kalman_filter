@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import configparser
+import hashlib
+import tempfile
 import getpass
 import json
 import math
@@ -142,13 +144,54 @@ def _expected_names(args) -> set[str]:
     return {f"{sequence}.txt" for sequence in sequences}
 
 
-def cmd_validate(args) -> None:
+ZIP_VALIDATION_VERSION = 1
+
+
+def cmd_validate(args) -> tuple[int, ...]:
     zip_path = Path(args.zip)
     if not zip_path.is_file():
         raise SystemExit(f"zip not found: {zip_path}")
     expected = _expected_names(args)
     lengths = _seq_lengths(Path(args.seqinfo_root) if args.seqinfo_root else None)
-    with zipfile.ZipFile(zip_path) as archive:
+    # The receipt lives in the user's cache, separate from the submitted archive.
+    stat = zip_path.stat()
+    identity = _file_identity(stat)
+    key = [ZIP_VALIDATION_VERSION, args.dataset.lower(), sorted(expected), lengths, identity]
+    key_digest = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()
+    cache_root = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    receipt = cache_root / "shutrack" / "validated-zips" / (key_digest + ".json")
+    try:
+        saved_key, rows = json.loads(receipt.read_text())
+    except (OSError, TypeError, ValueError):
+        saved_key, rows = None, None
+    if saved_key != key_digest or type(rows) is not int or rows < len(expected):
+        with zip_path.open("rb") as source:
+            if _file_identity(os.fstat(source.fileno())) != identity:
+                raise SystemExit("zip changed before validation")
+            rows = _validate_rows(source, expected, lengths)
+            if _file_identity(os.fstat(source.fileno())) != identity:
+                raise SystemExit("zip changed during validation")
+        try:
+            receipt.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=receipt.parent) as temporary:
+                pending = Path(temporary) / "receipt"
+                pending.write_text(json.dumps([key_digest, rows]))
+                pending.replace(receipt)
+        except OSError:
+            pass
+    if _file_identity(zip_path.stat()) != identity:
+        raise SystemExit("zip replaced during validation")
+    print(json.dumps({"zip": str(zip_path), "files": len(expected), "rows": rows,
+                      "size_bytes": stat.st_size, "status": "ok"}, indent=2, sort_keys=True))
+    return identity
+
+
+def _file_identity(stat: os.stat_result) -> tuple[int, ...]:
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def _validate_rows(source, expected: set[str], lengths: dict[str, int]) -> int:
+    with zipfile.ZipFile(source) as archive:
         raw_names = {name for name in archive.namelist() if not name.endswith("/")}
         prefix = ("tracker/" if raw_names
                   and all(name.startswith("tracker/") for name in raw_names) else "")
@@ -196,19 +239,7 @@ def cmd_validate(args) -> None:
             if rows == 0:
                 raise SystemExit(f"{name} is empty")
             total_rows += rows
-    print(
-        json.dumps(
-            {
-                "zip": str(zip_path),
-                "files": len(names),
-                "rows": total_rows,
-                "size_bytes": zip_path.stat().st_size,
-                "status": "ok",
-            },
-            indent=2,
-            sort_keys=True,
-        )
-    )
+    return total_rows
 
 
 # ----------------------------------------------------------------------
@@ -277,7 +308,7 @@ def cmd_submit(args) -> None:
         sequences_file=args.sequences_file,
         seqinfo_root=args.seqinfo_root,
     )
-    cmd_validate(validate_args)
+    validated = cmd_validate(validate_args)
     if args.dry_run:
         _print_dry_run(args)
         return
@@ -299,11 +330,15 @@ def cmd_submit(args) -> None:
         )
     print(f"reserved data key={key}")
 
+    if _file_identity(zip_path.stat()) != validated:
+        raise SystemExit("zip changed since validation")
     upload = _curl(_upload_command(sassy_url, args), timeout=600)
     if upload.stdout.strip() != "200":
         raise SystemExit(
             f"upload failed http={upload.stdout.strip()} stderr={upload.stderr[:300]}"
         )
+    if _file_identity(zip_path.stat()) != validated:
+        raise SystemExit("zip changed during upload")
     print("upload ok")
 
     create = _curl(_create_command(args, token, key), timeout=60)
